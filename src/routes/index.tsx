@@ -483,35 +483,7 @@ function Index() {
 
 
 
-        <section className="card-blue">
-          <h2 className="sec-title">5. SCENE MEMORY</h2>
-          
-          <textarea
-            readOnly
-            aria-label="আগের দৃশ্যের মেমোরি"
-            className="field min-h-24 opacity-90"
-            value={prevMemory}
-            placeholder="প্রথম দৃশ্য — আগের মেমোরি নেই"
-          />
-          {s.active > 0 && !prevMemory.trim() && (
-            <p role="alert" className="mt-2 rounded-md border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-sm">
-              সতর্কতা: আগের Scene-এর Ending Memory নেই। Command-এ ধারাবাহিকতার তথ্য অনুপস্থিত দেখানো হবে; ChatGPT-কে কোনো ঘটনা অনুমান করতে বলা হবে না।
-            </p>
-          )}
-          <div className="mt-3">
-            <div className="label">
-              ENDING MEMORY ({scene.memory.length}/500)
-            </div>
-            <textarea
-              aria-label="এই দৃশ্যের শেষ অবস্থা"
-              className="field min-h-24"
-              maxLength={500}
-              value={scene.memory}
-              onChange={(e) => patchScene({ memory: e.target.value })}
-              placeholder="Paste [SCENE_MEMORY]..."
-            />
-          </div>
-        </section>
+
         </div>
         <div className="flex min-w-0 flex-col gap-4">
         <section className="card-green">
@@ -616,6 +588,35 @@ function Index() {
               </p>
             )}
           </div>
+        <section className="card-blue">
+          <h2 className="sec-title">5. SCENE MEMORY</h2>
+          
+          <textarea
+            readOnly
+            aria-label="Previous Scene Memory"
+            className="field min-h-24 opacity-90"
+            value={prevMemory}
+            placeholder="No previous scene memory."
+          />
+          {s.active > 0 && !prevMemory.trim() && (
+            <p role="alert" className="mt-2 rounded-md border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-sm">
+              Warning: Previous Scene Ending Memory is empty. Continuity details will be missing; ChatGPT will not be asked to invent events.
+            </p>
+          )}
+          <div className="mt-3">
+            <div className="label">
+              ENDING MEMORY ({scene.memory.length}/500)
+            </div>
+            <textarea
+              aria-label="Current Scene Ending Memory"
+              className="field min-h-24"
+              maxLength={500}
+              value={scene.memory}
+              onChange={(e) => patchScene({ memory: e.target.value })}
+              placeholder="Paste [SCENE_MEMORY]..."
+            />
+          </div>
+        </section>
           <div className="flex flex-wrap gap-2">
             <button
               className="btn btn-ghost"
