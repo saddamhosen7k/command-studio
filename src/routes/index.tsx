@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { Eraser, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { VIDEO_LIMIT } from "@/lib/video-prompt-utils";
 import { insertSceneBlocks, parseSceneBlocks, validateSceneBlocks } from "@/lib/scene-batch";
@@ -619,16 +620,24 @@ function Index() {
         </section>
           <div className="flex flex-wrap gap-2">
             <button
-              className="btn btn-ghost"
+              type="button"
+              className="btn btn-ghost btn-sm inline-flex items-center gap-1.5 px-2.5"
+              title="Clear image and video prompts"
+              aria-label="Clear output"
               onClick={() => patchScene({ image: "", video: "" })}
             >
-              CLEAR OUTPUT
+              <Eraser className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Clear</span>
             </button>
             <button
-              className="btn btn-danger"
+              type="button"
+              className="btn btn-danger btn-sm inline-flex items-center gap-1.5 px-2.5"
+              title="Clear all scenes and master locks"
+              aria-label="Clear all"
               onClick={clearAll}
             >
-              CLEAR ALL
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Clear All</span>
             </button>
           </div>
         </section>
