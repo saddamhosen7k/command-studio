@@ -426,7 +426,7 @@ function Index() {
 
         <div className="mt-3 min-w-0">
         <section className="card-blue">
-          <h2 className="sec-title">4. SAVE & BACKUP</h2>
+          <h2 className="sec-title">2. SAVE & BACKUP</h2>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
             <div className="min-w-0">
               <p className="text-sm font-medium">Auto Save</p>
@@ -471,7 +471,7 @@ function Index() {
         </div>
 
         <section className="card-green min-w-0 xl:col-span-1">
-          <h2 className="sec-title">2. SCENE STORY</h2>
+          <h2 className="sec-title">3. SCENE STORY</h2>
           <div className="flex flex-wrap gap-2" role="tablist">
             {s.scenes.map((_, i) => (
               <button
@@ -571,7 +571,7 @@ function Index() {
         </div>
         <div className="contents">
         <section className="card-green min-w-0 xl:col-span-2 2xl:col-span-1">
-          <h2 className="sec-title">3. PROMPTS & OUTPUT</h2>
+          <h2 className="sec-title">4. PROMPTS & OUTPUT</h2>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
             <div className="flex items-center justify-between gap-2">
