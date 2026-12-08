@@ -546,7 +546,7 @@ function Index() {
                 <span className="label">CHATGPT RESULT</span>
                 <ChevronDown className={chatGPTResultOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
-              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" onClick={pasteFromClipboard}><span>({chatGPTResult.length.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Paste</button>
+              <button className="btn btn-ghost shrink-0 justify-center whitespace-nowrap px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5" onClick={pasteFromClipboard}><span>({chatGPTResult.length.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Paste</button>
             </div>
             {chatGPTResultOpen && <div id="chatgpt-result-content" className="space-y-2">
               <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-28 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="Paste complete ChatGPT result..." />
@@ -563,7 +563,7 @@ function Index() {
                 <span className="label">IMAGE PROMPT</span>
                 <ChevronDown className={imagePromptOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
-              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.image} onClick={() => copy(scene.image, "Image Prompt")}><span>({scene.image.length.toLocaleString("en-US")})</span><span>({videoLen.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
+              <button className="btn btn-ghost shrink-0 justify-center whitespace-nowrap px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.image} onClick={() => copy(scene.image, "Image Prompt")}><span>({scene.image.length.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
             </div>
             {imagePromptOpen && <div id="image-prompt-content" className="mt-2"><textarea aria-label="IMAGE PROMPT" className="field min-h-24" value={scene.image} onChange={(e) => patchScene({ image: e.target.value })} /></div>}
           </div>
@@ -573,7 +573,7 @@ function Index() {
                 <span className={over ? "label font-bold text-destructive" : "label"}>VIDEO + AUDIO PROMPT</span>
                 <ChevronDown className={videoPromptOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
-              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.video || over} onClick={() => copy(scene.video, "Video Prompt", over)}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
+              <button className="btn btn-ghost shrink-0 justify-center whitespace-nowrap px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.video || over} onClick={() => copy(scene.video, "Video Prompt", over)}><span>({videoLen.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
             </div>
             {videoPromptOpen && <div id="video-prompt-content" className="mt-2">
               <textarea aria-label="ভিডিও প্রম্পট" className="field min-h-32" value={scene.video} onChange={(e) => patchScene({ video: e.target.value })} />
