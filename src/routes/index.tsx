@@ -471,8 +471,10 @@ function Index() {
               className="btn btn-ghost"
               disabled={false}
               onClick={onNextScene}
+              title="Next Scene"
+              aria-label="Next Scene"
             >
-              পরের দৃশ্য
+              Next
             </button>
             <ChatGPTPromptButton
               disabled={!loaded}
