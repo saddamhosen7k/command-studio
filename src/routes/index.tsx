@@ -421,7 +421,7 @@ function Index() {
                 aria-controls="global-voice-lock-content"
               >
                 <h3 className="sec-title">GLOBAL VOICE LOCK</h3>
-                <ChevronDown className={voiceLockOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
+                <ChevronDown className={voiceLockOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
               </button>
               {voiceLockOpen && (
                 <div id="global-voice-lock-content" className="mt-2">
@@ -561,7 +561,7 @@ function Index() {
             <div className="flex flex-col gap-1">
               <button type="button" className="flex w-full min-w-0 items-center justify-between gap-2 text-left" onClick={() => { setChatGPTResultOpen(false); setCommandOpen((open) => !open); }} aria-expanded={commandOpen} aria-controls="chatgpt-command-content">
                 <span className="label">CHATGPT COMMAND</span>
-                <ChevronDown className={commandOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
+                <ChevronDown className={commandOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
               </button>
               <div className="flex justify-end">
                 <button className="btn btn-ghost shrink-0 justify-center whitespace-nowrap px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><span>({scene.command.length.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
@@ -576,7 +576,7 @@ function Index() {
             <div className="flex flex-col gap-1">
               <button type="button" className="flex w-full min-w-0 items-center justify-between gap-2 text-left" onClick={() => { setCommandOpen(false); setChatGPTResultOpen((open) => !open); }} aria-expanded={chatGPTResultOpen} aria-controls="chatgpt-result-content">
                 <span className="label">CHATGPT RESULT</span>
-                <ChevronDown className={chatGPTResultOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
+                <ChevronDown className={chatGPTResultOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
               </button>
               <div className="flex items-center justify-end gap-2">
                 <button className="btn btn-accent shrink-0" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>APPLY</button>
@@ -595,7 +595,7 @@ function Index() {
             <div className="flex flex-col gap-1">
               <button type="button" className="flex w-full min-w-0 items-center justify-between gap-2 text-left" onClick={() => setImagePromptOpen((open) => !open)} aria-expanded={imagePromptOpen} aria-controls="image-prompt-content">
                 <span className="label">IMAGE PROMPT</span>
-                <ChevronDown className={imagePromptOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
+                <ChevronDown className={imagePromptOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
               </button>
               <div className="flex justify-end">
                 <button className="btn btn-ghost shrink-0 justify-center whitespace-nowrap px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.image} onClick={() => copy(scene.image, "Image Prompt")}><span>({scene.image.length.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
@@ -607,7 +607,7 @@ function Index() {
             <div className="flex flex-col gap-1">
               <button type="button" className="flex w-full min-w-0 items-center justify-between gap-2 text-left" onClick={() => setVideoPromptOpen((open) => !open)} aria-expanded={videoPromptOpen} aria-controls="video-prompt-content">
                 <span className={over ? "label font-bold text-destructive" : "label"}>VIDEO + AUDIO PROMPT</span>
-                <ChevronDown className={videoPromptOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
+                <ChevronDown className={videoPromptOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
               </button>
               <div className="flex justify-end">
                 <button className="btn btn-ghost shrink-0 justify-center whitespace-nowrap px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.video || over} onClick={() => copy(scene.video, "Video Prompt", over)}><span>({videoLen.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
@@ -629,7 +629,7 @@ function Index() {
             aria-controls="scene-memory-content"
           >
             <h2 className="sec-title">SCENE MEMORY</h2>
-            <ChevronDown className={sceneMemoryOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
+            <ChevronDown className={sceneMemoryOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
           </button>
           {sceneMemoryOpen && (
             <div id="scene-memory-content" className="mt-3">
