@@ -49,7 +49,7 @@ export function ChatGPTPromptButton({
       )}
       {building
         ? "Generating Command..."
-        : "Generate ChatGPT Command"}
+        : "Generate"}
     </Button>
   );
 }
