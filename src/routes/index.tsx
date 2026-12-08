@@ -557,8 +557,8 @@ function Index() {
                 <span className="label">CHATGPT RESULT</span>
                 <ChevronDown className={chatGPTResultOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
-              <div className="flex items-center justify-between gap-2">
-                <button className="btn btn-accent shrink-0" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>APPLY RESULT</button>
+              <div className="flex items-center justify-end gap-2">
+                <button className="btn btn-accent shrink-0" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>APPLY</button>
                 <button className="btn btn-ghost shrink-0 justify-center whitespace-nowrap px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5" onClick={pasteFromClipboard}><span>({chatGPTResult.length.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Paste</button>
               </div>
             </div>
