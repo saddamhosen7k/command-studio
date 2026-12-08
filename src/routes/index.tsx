@@ -485,13 +485,36 @@ function Index() {
 
 
         <section className="card-blue">
-          <h2 className="sec-title">৪. Backup & Restore</h2>
-          <p className="hint">Auto Save চালু। অন্য ডিভাইসে নিতে JSON Backup ব্যবহার করুন।</p>
-          <p role="status" className="text-sm text-muted-foreground">{loaded ? "Auto Saved" : "লোড হচ্ছে..."}</p>
-          <div className="rounded-lg border border-border bg-background/40 p-3 text-sm">
-            <p className="font-medium">বর্তমান Project: Command Studio</p>
-            <p className="mt-1 text-xs text-muted-foreground">Browser data মুছে গেলে Backup থেকে Restore করুন।</p>
+          <h2 className="sec-title">৪. Save & Backup</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-3">
+            <div className="min-w-0">
+              <p className="font-medium">Project: Command Studio</p>
+              <p role="status" className="text-xs text-muted-foreground">{loaded ? "Auto Saved · এই Browser-এ সংরক্ষিত" : "লোড হচ্ছে..."}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button className="btn btn-accent" onClick={downloadBackup}>
+                JSON Backup ডাউনলোড
+              </button>
+              <button
+                className="btn btn-ghost"
+                onClick={() => restoreInput.current?.click()}
+              >
+                JSON Restore
+              </button>
+            </div>
           </div>
+          <input
+            ref={restoreInput}
+            type="file"
+            accept="application/json,.json"
+            aria-label="JSON Backup ফাইল"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (f) void restoreBackup(f);
+            }}
+          />
         </section>
 
         <section className="card-blue">
@@ -630,40 +653,16 @@ function Index() {
           <div className="flex flex-wrap gap-2">
             <button
               className="btn btn-ghost"
-              disabled={false}
               onClick={() => patchScene({ image: "", video: "" })}
             >
               আউটপুট মুছুন
             </button>
             <button
               className="btn btn-danger"
-              disabled={false}
               onClick={clearAll}
             >
               সব মুছুন
             </button>
-            <button className="btn btn-ghost"  onClick={downloadBackup}>
-              JSON Backup ডাউনলোড
-            </button>
-            <button
-              className="btn btn-ghost"
-              disabled={false}
-              onClick={() => restoreInput.current?.click()}
-            >
-              JSON Restore
-            </button>
-            <input
-              ref={restoreInput}
-              type="file"
-              accept="application/json,.json"
-              aria-label="JSON Backup ফাইল"
-              className="hidden"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                e.target.value = "";
-                if (f) void restoreBackup(f);
-              }}
-            />
           </div>
         </section>
 
