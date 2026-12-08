@@ -195,3 +195,17 @@
   main > div { gap: 1rem; }
   .card-blue, .card-green { padding: 1rem; }
 }
+
+
+/* Prevent narrow grid children and controls from overlapping. */
+@layer components {
+  .card-blue, .card-green { min-width: 0; }
+  .field { min-width: 0; max-width: 100%; }
+  .btn { max-width: 100%; }
+  .label { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 420px) {
+  .card-blue, .card-green { padding: 0.7rem; }
+  .tab, .chip { padding: 0.3rem 0.5rem; font-size: 0.68rem; }
+  .btn { padding: 0.35rem 0.55rem; font-size: 0.68rem; }
+}
