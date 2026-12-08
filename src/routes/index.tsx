@@ -484,38 +484,7 @@ function Index() {
         </section>
 
 
-        <section className="card-blue">
-          <h2 className="sec-title">৪. Save & Backup</h2>
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-3">
-            <div className="min-w-0">
-              <p className="font-medium">Project: Command Studio</p>
-              <p role="status" className="text-xs text-muted-foreground">{loaded ? "Auto Saved · এই Browser-এ সংরক্ষিত" : "লোড হচ্ছে..."}</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button className="btn btn-accent" onClick={downloadBackup}>
-                JSON Backup ডাউনলোড
-              </button>
-              <button
-                className="btn btn-ghost"
-                onClick={() => restoreInput.current?.click()}
-              >
-                JSON Restore
-              </button>
-            </div>
-          </div>
-          <input
-            ref={restoreInput}
-            type="file"
-            accept="application/json,.json"
-            aria-label="JSON Backup ফাইল"
-            className="hidden"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              e.target.value = "";
-              if (f) void restoreBackup(f);
-            }}
-          />
-        </section>
+
 
         <section className="card-blue">
           <h2 className="sec-title">৫. আগের দৃশ্যের মেমোরি</h2>
@@ -666,6 +635,40 @@ function Index() {
           </div>
         </section>
 
+        </div>
+        <div className="xl:col-span-2">
+        <section className="card-blue">
+          <h2 className="sec-title">৪. Save & Backup</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-3">
+            <div className="min-w-0">
+              <p className="font-medium">Project: Command Studio</p>
+              <p role="status" className="text-xs text-muted-foreground">{loaded ? "Auto Saved · এই Browser-এ সংরক্ষিত" : "লোড হচ্ছে..."}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button className="btn btn-accent" onClick={downloadBackup}>
+                JSON Backup ডাউনলোড
+              </button>
+              <button
+                className="btn btn-ghost"
+                onClick={() => restoreInput.current?.click()}
+              >
+                JSON Restore
+              </button>
+            </div>
+          </div>
+          <input
+            ref={restoreInput}
+            type="file"
+            accept="application/json,.json"
+            aria-label="JSON Backup ফাইল"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (f) void restoreBackup(f);
+            }}
+          />
+        </section>
         </div>
       </div>
     </main>
