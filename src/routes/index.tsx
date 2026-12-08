@@ -560,7 +560,7 @@ function Index() {
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
             <div className="flex items-center justify-between gap-2">
               <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setImagePromptOpen((open) => !open)} aria-expanded={imagePromptOpen} aria-controls="image-prompt-content">
-                <span className="label">IMAGE PROMPT ({scene.image.length.toLocaleString("en-US")} characters)</span>
+                <span className="flex min-w-0 flex-col"><span className="label">IMAGE PROMPT</span><span className="label">({scene.image.length.toLocaleString("en-US")})</span></span>
                 <ChevronDown className={imagePromptOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
               <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.image} onClick={() => copy(scene.image, "Image Prompt")}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
@@ -570,7 +570,7 @@ function Index() {
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
             <div className="flex items-center justify-between gap-2">
               <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setVideoPromptOpen((open) => !open)} aria-expanded={videoPromptOpen} aria-controls="video-prompt-content">
-                <span className="label">VIDEO + AUDIO PROMPT <span className={over ? "font-bold text-destructive" : "text-muted-foreground"}>({videoLen.toLocaleString("en-US")}/{VIDEO_LIMIT.toLocaleString("en-US")} characters)</span></span>
+                <span className="flex min-w-0 flex-col"><span className="label">VIDEO + AUDIO PROMPT</span><span className={over ? "label font-bold text-destructive" : "label"}>({videoLen.toLocaleString("en-US")})</span></span>
                 <ChevronDown className={videoPromptOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
               <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.video || over} onClick={() => copy(scene.video, "Video Prompt", over)}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
