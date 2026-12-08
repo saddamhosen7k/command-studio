@@ -195,7 +195,7 @@ export function FormCommandCopyButton() {
       type="button"
       variant="outline"
       size="sm"
-      className="h-8 shrink-0 gap-1.5 px-2 text-xs"
+      className="h-auto min-h-0 shrink-0 gap-1.5 rounded-md px-3 py-1.5 text-xs"
       onClick={() => void copyCommand()}
       title="Form Fill Copy — ChatGPT setup command কপি করুন"
     >
