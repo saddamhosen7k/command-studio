@@ -424,6 +424,51 @@ function Index() {
           </div>
         </section>
 
+        <div className="mt-3 min-w-0">
+        <section className="card-blue">
+          <h2 className="sec-title">4. SAVE & BACKUP</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
+            <div className="min-w-0">
+              <p className="text-sm font-medium">Auto Save</p>
+              <p role="status" className="text-[11px] text-muted-foreground">{loaded ? "✓ Saved locally" : "Loading..."}</p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে ব্যবহার করা যাবে" aria-label="Google Sheets Current Scene Save">
+                ☁ Scene
+              </button>
+              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে সব Scene সেভ হবে" aria-label="Google Sheets Save All Scenes">
+                ☁ All
+              </button>
+              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে Restore করা যাবে" aria-label="Google Sheets Restore">
+                ☁ Load
+              </button>
+              <button className="btn btn-accent px-3 py-1.5 text-xs" title="JSON Backup ডাউনলোড" aria-label="JSON Backup ডাউনলোড" onClick={downloadBackup}>
+                ⬇ Backup
+              </button>
+              <button
+                className="btn btn-ghost px-3 py-1.5 text-xs"
+                title="JSON Restore"
+                aria-label="JSON Restore"
+                onClick={() => restoreInput.current?.click()}
+              >
+                ⬆ Restore
+              </button>
+            </div>
+          </div>
+          <input
+            ref={restoreInput}
+            type="file"
+            accept="application/json,.json"
+            aria-label="JSON Backup ফাইল"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (f) void restoreBackup(f);
+            }}
+          />
+        </section>
+        </div>
 
         <section className="card-green min-w-0 xl:col-span-1">
           <h2 className="sec-title">2. SCENE STORY</h2>
@@ -640,51 +685,6 @@ function Index() {
           </div>
         </section>
 
-        </div>
-        <div className="xl:col-span-2 2xl:col-span-3">
-        <section className="card-blue">
-          <h2 className="sec-title">4. SAVE & BACKUP</h2>
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
-            <div className="min-w-0">
-              <p className="text-sm font-medium">Auto Save</p>
-              <p role="status" className="text-[11px] text-muted-foreground">{loaded ? "✓ Saved locally" : "Loading..."}</p>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে ব্যবহার করা যাবে" aria-label="Google Sheets Current Scene Save">
-                ☁ Scene
-              </button>
-              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে সব Scene সেভ হবে" aria-label="Google Sheets Save All Scenes">
-                ☁ All
-              </button>
-              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে Restore করা যাবে" aria-label="Google Sheets Restore">
-                ☁ Load
-              </button>
-              <button className="btn btn-accent px-3 py-1.5 text-xs" title="JSON Backup ডাউনলোড" aria-label="JSON Backup ডাউনলোড" onClick={downloadBackup}>
-                ⬇ Backup
-              </button>
-              <button
-                className="btn btn-ghost px-3 py-1.5 text-xs"
-                title="JSON Restore"
-                aria-label="JSON Restore"
-                onClick={() => restoreInput.current?.click()}
-              >
-                ⬆ Restore
-              </button>
-            </div>
-          </div>
-          <input
-            ref={restoreInput}
-            type="file"
-            accept="application/json,.json"
-            aria-label="JSON Backup ফাইল"
-            className="hidden"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              e.target.value = "";
-              if (f) void restoreBackup(f);
-            }}
-          />
-        </section>
         </div>
       </div>
     </main>
