@@ -354,28 +354,28 @@ function Index() {
 
         <div className="flex min-w-0 flex-col gap-4">
         <section className="card-blue">
-          <h2 className="sec-title">১. মাস্টার ভিজ্যুয়াল লক</h2>
+          <h2 className="sec-title">1. MASTER VISUAL LOCK</h2>
           <p className="hint text-xs">
-            সব Scene-এর জন্য স্থায়ী Visual Rules লিখুন।
+            
           </p>
           <textarea
             className="field min-h-32"
             value={s.masterLock}
             onChange={(e) => setS((st) => ({ ...st, masterLock: e.target.value }))}
-            placeholder="যেমন: চরিত্রের চেহারা, পোশাক, স্টাইল, আলো ও পরিবেশের স্থায়ী নিয়ম..."
+            placeholder="Paste Master Visual Lock..."
           />
           <div className="mt-4 grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
             <div className="min-w-0 rounded-lg border border-border bg-background/30 p-3">
-              <h3 className="label">গ্লোবাল ভয়েস লক (Voice Lock)</h3>
+              <h3 className="label">GLOBAL VOICE LOCK</h3>
               <p className="hint mb-2">
-                সব Scene-এর কণ্ঠ, পিচ ও উচ্চারণ একই রাখুন।
+                
               </p>
               <textarea
                 aria-label="গ্লোবাল ভয়েস লক"
                 className="field min-h-24"
                 value={s.voiceLock}
                 onChange={(e) => setS((st) => ({ ...st, voiceLock: e.target.value }))}
-                placeholder={"যেমন:\nবারু: প্রাণবন্ত মাঝারি-গভীর পুরুষ কণ্ঠ, বাংলাদেশি বাংলা।\nমূলাই: মজার মাঝারি পিচের পুরুষ কণ্ঠ, বাংলাদেশি বাংলা।\nপিজ্জি: আত্মবিশ্বাসী পরিষ্কার নারী কণ্ঠ, বাংলাদেশি বাংলা।"}
+                placeholder="Paste Global Voice Lock..."
               />
             </div>
             <div className="min-w-0">
@@ -389,7 +389,7 @@ function Index() {
 
 
         <section className="card-green">
-          <h2 className="sec-title">২. দৃশ্যের গল্প</h2>
+          <h2 className="sec-title">2. SCENE STORY</h2>
           <div className="flex flex-wrap gap-2" role="tablist">
             {s.scenes.map((_, i) => (
               <button
@@ -417,11 +417,11 @@ function Index() {
             value={scene.story}
             
             onChange={(e) => patchScene({ story: e.target.value })}
-            placeholder="এই দৃশ্যের গল্প ও সংলাপ লিখুন..."
+            placeholder="Paste story and dialogue..."
           />
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <div className="label">সময়কাল (সেকেন্ড)</div>
+              <div className="label">DURATION</div>
               <div className="flex flex-wrap gap-2">
                 {DURATIONS.map((d) => (
                   <button
@@ -435,7 +435,7 @@ function Index() {
               </div>
             </div>
             <div>
-              <div className="label">অনুপাত</div>
+              <div className="label">ASPECT RATIO</div>
               <div className="flex flex-wrap gap-2">
                 {RATIOS.map((r) => (
                   <button
@@ -484,7 +484,7 @@ function Index() {
 
 
         <section className="card-blue">
-          <h2 className="sec-title">৫. আগের দৃশ্যের মেমোরি</h2>
+          <h2 className="sec-title">5. SCENE MEMORY</h2>
           
           <textarea
             readOnly
@@ -500,7 +500,7 @@ function Index() {
           )}
           <div className="mt-3">
             <div className="label">
-              এই দৃশ্যের Ending Memory — পরের দৃশ্যের জন্য ({scene.memory.length}/500)
+              ENDING MEMORY ({scene.memory.length}/500)
             </div>
             <textarea
               aria-label="এই দৃশ্যের শেষ অবস্থা"
@@ -508,17 +508,17 @@ function Index() {
               maxLength={500}
               value={scene.memory}
               onChange={(e) => patchScene({ memory: e.target.value })}
-              placeholder="ChatGPT-এর [SCENE_MEMORY] অংশ এখানে Paste করুন (সর্বোচ্চ ৫০০ অক্ষর)।"
+              placeholder="Paste [SCENE_MEMORY]..."
             />
           </div>
         </section>
         </div>
         <div className="flex min-w-0 flex-col gap-4">
         <section className="card-green">
-          <h2 className="sec-title">৩. ChatGPT Command ও Prompt ফলাফল</h2>
+          <h2 className="sec-title">3. PROMPTS & OUTPUT</h2>
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="label">সম্পূর্ণ ChatGPT Command ({scene.command.length.toLocaleString("bn-BD")} অক্ষর)</span>
+              <span className="label">CHATGPT COMMAND ({scene.command.length.toLocaleString("bn-BD")} অক্ষর)</span>
               <button className="btn btn-ghost btn-sm" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}>Copy Command</button>
             </div>
             <textarea
@@ -526,53 +526,53 @@ function Index() {
               className="field min-h-48 font-mono text-xs leading-relaxed"
               value={scene.command}
               onChange={(e) => patchScene({ command: e.target.value })}
-              placeholder="উপরে ChatGPT Command তৈরি করুন বাটনে চাপলে সম্পূর্ণ Command এখানে থাকবে। Copy করে ChatGPT-তে Paste করুন।"
+              placeholder="Generate command, then copy to ChatGPT."
             />
             <p className="hint mt-1 text-xs">Copy → ChatGPT-তে Paste করুন।</p>
           </div>
           <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 space-y-2">
-            <label className="label" htmlFor="chatgpt-full-result">বর্তমান Scene-এর ChatGPT Result Paste করুন</label>
-            <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-36 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="ChatGPT-তে Command পাঠিয়ে যে চারটি tagged block পাবেন, সম্পূর্ণ উত্তর এখানে Paste করুন..." />
+            <label className="label" htmlFor="chatgpt-full-result">CHATGPT RESULT</label>
+            <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-36 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="Paste complete ChatGPT result..." />
             <div className="flex flex-wrap gap-2">
-              <button className="btn btn-accent" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>এই Scene-এর খালি Prompt Fill করুন</button>
-              <button className="btn btn-ghost" disabled={!chatGPTResult} onClick={() => setChatGPTResult("")}>Paste Box পরিষ্কার</button>
+              <button className="btn btn-accent" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>FILL EMPTY FIELDS</button>
+              <button className="btn btn-ghost" disabled={!chatGPTResult} onClick={() => setChatGPTResult("")}>CLEAR</button>
             </div>
             <p className="hint">শুধু বর্তমান Scene-এর খালি Prompt ঘরগুলো পূরণ হবে। আগের লেখা বদলাবে না।</p>
           </div>
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="label">Reference Assets Used</span>
+              <span className="label">REFERENCE ASSETS</span>
               <button
                 className="btn btn-ghost btn-sm"
                 disabled={!scene.referenceAssets}
-                onClick={() => copy(scene.referenceAssets, "Reference Assets Used")}
+                onClick={() => copy(scene.referenceAssets, "REFERENCE ASSETS")}
               >
                 কপি
               </button>
             </div>
             <textarea
-              aria-label="Reference Assets Used"
+              aria-label="REFERENCE ASSETS"
               className="field min-h-28"
               value={scene.referenceAssets}
               onChange={(e) => patchScene({ referenceAssets: e.target.value })}
-              placeholder="ChatGPT-এর [REFERENCE_ASSETS] অংশ এখানে Paste করুন। কোন চরিত্রের Reference Image, Location Reference এবং আগের Scene-এর শেষ ছবি Attach করতে হবে তা দেখাবে।"
+              placeholder="Paste [REFERENCE_ASSETS]..."
             />
           </div>
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="label">
-                ইমেজ প্রম্পট <span className="text-muted-foreground">({scene.image.length})</span>
+                IMAGE PROMPT <span className="text-muted-foreground">({scene.image.length})</span>
               </span>
               <button
                 className="btn btn-ghost btn-sm"
                 disabled={!scene.image}
-                onClick={() => copy(scene.image, "ইমেজ প্রম্পট")}
+                onClick={() => copy(scene.image, "IMAGE PROMPT")}
               >
                 কপি
               </button>
             </div>
             <textarea
-              aria-label="ইমেজ প্রম্পট"
+              aria-label="IMAGE PROMPT"
               className="field min-h-40"
               value={scene.image}
               onChange={(e) => patchScene({ image: e.target.value })}
@@ -581,7 +581,7 @@ function Index() {
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="label">
-                ভিডিও + অডিও প্রম্পট{" "}
+                VIDEO + AUDIO PROMPT{" "}
                 <span className={over ? "font-bold text-destructive" : "text-muted-foreground"}>
                   ({videoLen}/{VIDEO_LIMIT})
                 </span>
@@ -621,13 +621,13 @@ function Index() {
               className="btn btn-ghost"
               onClick={() => patchScene({ image: "", video: "" })}
             >
-              আউটপুট মুছুন
+              CLEAR OUTPUT
             </button>
             <button
               className="btn btn-danger"
               onClick={clearAll}
             >
-              সব মুছুন
+              CLEAR ALL
             </button>
           </div>
         </section>
@@ -635,7 +635,7 @@ function Index() {
         </div>
         <div className="xl:col-span-2">
         <section className="card-blue">
-          <h2 className="sec-title">৪. Save & Backup</h2>
+          <h2 className="sec-title">4. SAVE & BACKUP</h2>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
             <div className="min-w-0">
               <p className="text-sm font-medium">Command Studio</p>
