@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardCopy } from "lucide-react";
+import { Copy } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
@@ -201,7 +201,7 @@ export function FormCommandCopyButton() {
     >
       <span className="text-[11px] font-semibold leading-none tracking-wide text-foreground">FORM FILL</span>
       <span className="inline-flex size-6 items-center justify-center rounded-md bg-primary/10 text-primary">
-        <ClipboardCopy className="size-4" />
+        <Copy className="size-4" />
       </span>
       <span className="text-[11px] font-medium leading-none">Copy</span>
     </Button>
