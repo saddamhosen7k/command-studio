@@ -77,7 +77,9 @@ function Index() {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [chatGPTResult, setChatGPTResult] = useState("");
-  const [sceneMemoryOpen, setSceneMemoryOpen] = useState(true);
+  const [sceneMemoryOpen, setSceneMemoryOpen] = useState(false);
+  const [masterLockOpen, setMasterLockOpen] = useState(false);
+  const [voiceLockOpen, setVoiceLockOpen] = useState(false);
   const restoreInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -352,29 +354,49 @@ function Index() {
 
         <div className="flex min-w-0 flex-col gap-4">
         <section className="card-blue">
-          <h2 className="sec-title">1. MASTER VISUAL LOCK</h2>
-          <p className="hint text-xs">
-            
-          </p>
-          <textarea
-            className="field min-h-32"
-            value={s.masterLock}
-            onChange={(e) => setS((st) => ({ ...st, masterLock: e.target.value }))}
-            placeholder="Paste Master Visual Lock..."
-          />
+          <button
+            type="button"
+            className="flex w-full items-center justify-between gap-3 text-left"
+            onClick={() => setMasterLockOpen((open) => !open)}
+            aria-expanded={masterLockOpen}
+            aria-controls="master-visual-lock-content"
+          >
+            <h2 className="sec-title">1. MASTER VISUAL LOCK</h2>
+            <ChevronDown className={masterLockOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
+          </button>
+          {masterLockOpen && (
+            <div id="master-visual-lock-content" className="mt-3">
+              <textarea
+                className="field min-h-32"
+                value={s.masterLock}
+                onChange={(e) => setS((st) => ({ ...st, masterLock: e.target.value }))}
+                placeholder="Paste Master Visual Lock..."
+              />
+            </div>
+          )}
           <div className="mt-4 grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
             <div className="min-w-0 rounded-lg border border-border bg-background/30 p-3">
-              <h3 className="label">GLOBAL VOICE LOCK</h3>
-              <p className="hint mb-2">
-                
-              </p>
-              <textarea
-                aria-label="গ্লোবাল ভয়েস লক"
-                className="field min-h-24"
-                value={s.voiceLock}
-                onChange={(e) => setS((st) => ({ ...st, voiceLock: e.target.value }))}
-                placeholder="Paste Global Voice Lock..."
-              />
+              <button
+                type="button"
+                className="flex w-full items-center justify-between gap-3 text-left"
+                onClick={() => setVoiceLockOpen((open) => !open)}
+                aria-expanded={voiceLockOpen}
+                aria-controls="global-voice-lock-content"
+              >
+                <h3 className="label">GLOBAL VOICE LOCK</h3>
+                <ChevronDown className={voiceLockOpen ? "h-4 w-4 shrink-0 rotate-180 transition-transform duration-200" : "h-4 w-4 shrink-0 transition-transform duration-200"} aria-hidden="true" />
+              </button>
+              {voiceLockOpen && (
+                <div id="global-voice-lock-content" className="mt-2">
+                  <textarea
+                    aria-label="গ্লোবাল ভয়েস লক"
+                    className="field min-h-24"
+                    value={s.voiceLock}
+                    onChange={(e) => setS((st) => ({ ...st, voiceLock: e.target.value }))}
+                    placeholder="Paste Global Voice Lock..."
+                  />
+                </div>
+              )}
             </div>
             <div className="min-w-0">
               <CharacterReferenceLibrary
