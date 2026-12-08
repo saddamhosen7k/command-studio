@@ -559,7 +559,7 @@ function Index() {
                 disabled={!scene.video || over}
                 onClick={() => copy(scene.video, "Video Prompt", over)}
               >
-                কপি
+                <><ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />কপি</>
               </button>
             </div>
             <textarea
