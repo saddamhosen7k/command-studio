@@ -100,11 +100,6 @@ export function CharacterReferenceLibrary({ selectedIds, onSelectedIdsChange }: 
         <span className="shrink-0 text-sm font-semibold" aria-hidden="true">{isOpen ? "▲" : "▼"}</span>
       </button>
       {isOpen && <>
-      <p className="hint">Import characters from ChatGPT. Selected characters are available in every scene.</p>
-      <div className="flex flex-wrap gap-2">
-        <button className="btn btn-ghost" type="button" onClick={() => { const panel = document.getElementById("character-bulk-import") as HTMLDetailsElement | null; if (panel) { panel.open = true; panel.scrollIntoView({ behavior: "smooth", block: "center" }); } }}>Import</button>
-      </div>
-
       {draft && <div className="rounded-lg border border-primary/30 bg-background/40 p-3 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2"><strong>Character {String(profiles.length + 1).padStart(2, "0")} — Edit Profile</strong><span className="hint">Update character details</span></div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
