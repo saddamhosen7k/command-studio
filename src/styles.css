@@ -247,3 +247,24 @@
   .tab, .chip { font-size: 0.75rem !important; line-height: 1.35 !important; }
   .btn { font-size: 0.75rem !important; line-height: 1.35 !important; }
 }
+
+
+/* Keep all five Save & Backup actions on one row on mobile. */
+@media (max-width: 639px) {
+  .save-backup-panel {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .save-backup-actions {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem !important;
+    width: 100%;
+  }
+  .save-backup-actions .btn {
+    min-width: 0;
+    white-space: nowrap;
+    padding: 0.3rem 0.08rem !important;
+    font-size: 0.625rem !important;
+  }
+}
