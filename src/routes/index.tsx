@@ -555,7 +555,7 @@ function Index() {
             {chatGPTResultOpen && <div id="chatgpt-result-content" className="space-y-2">
               <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-28 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="Paste complete ChatGPT result..." />
               <div className="flex flex-wrap justify-end gap-2">
-                <button className="btn btn-accent" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>FILL EMPTY FIELDS</button>
+                <button className="btn btn-accent" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>APPLY RESULT</button>
                 <button className="btn btn-ghost" disabled={!chatGPTResult} onClick={() => setChatGPTResult("")}>CLEAR</button>
               </div>
               <p className="hint">শুধু বর্তমান Scene-এর খালি Prompt ঘরগুলো পূরণ হবে। আগের লেখা বদলাবে না।</p>
