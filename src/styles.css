@@ -234,3 +234,16 @@
   main textarea { min-height: 4rem; }
   main .field { padding: 0.45rem 0.55rem; }
 }
+
+
+/* Mobile-only typography refinement: improve readability without changing desktop. */
+@media (max-width: 639px) {
+  .sec-title { font-size: 1rem !important; line-height: 1.35 !important; }
+  .label { font-size: 0.8125rem !important; line-height: 1.4 !important; }
+  .field,
+  main textarea,
+  main input,
+  main select { font-size: 0.875rem !important; line-height: 1.5 !important; }
+  .tab, .chip { font-size: 0.75rem !important; line-height: 1.35 !important; }
+  .btn { font-size: 0.75rem !important; line-height: 1.35 !important; }
+}
