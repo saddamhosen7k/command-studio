@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Copy, Eraser, Trash2 } from "lucide-react";
+import { ChevronDown, Copy, Eraser, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { VIDEO_LIMIT } from "@/lib/video-prompt-utils";
 import { insertSceneBlocks, parseSceneBlocks, validateSceneBlocks } from "@/lib/scene-batch";
@@ -77,6 +77,7 @@ function Index() {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [chatGPTResult, setChatGPTResult] = useState("");
+  const [sceneMemoryOpen, setSceneMemoryOpen] = useState(true);
   const restoreInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -162,11 +163,7 @@ function Index() {
       }
     }
     if (parsed.memory !== undefined) {
-      if (parsed.memory.length > 500) {
-        resultWarnings.push("Scene Memory exceeds 500 characters — it was not inserted or shortened.");
-      } else {
-        values.memory = parsed.memory;
-      }
+      values.memory = parsed.memory;
     }
     const currentScene = s.scenes[targetIndex] ?? blank();
     const fillableKeys = (["referenceAssets", "image", "video", "memory"] as const)
@@ -585,33 +582,30 @@ function Index() {
             )}
           </div>
         <section className="card-blue">
-          <h2 className="sec-title">5. SCENE MEMORY</h2>
-          
-          <textarea
-            readOnly
-            aria-label="Previous Scene Memory"
-            className="field min-h-24 opacity-90"
-            value={prevMemory}
-            placeholder="No previous scene memory."
-          />
-          {s.active > 0 && !prevMemory.trim() && (
-            <p role="alert" className="mt-2 rounded-md border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-sm">
-              Warning: Previous Scene Ending Memory is empty. Continuity details will be missing; ChatGPT will not be asked to invent events.
-            </p>
-          )}
-          <div className="mt-3">
-            <div className="label">
-              ENDING MEMORY ({scene.memory.length.toLocaleString("en-US")}/500 characters)
+          <button
+            type="button"
+            className="flex w-full items-center justify-between gap-3 text-left"
+            onClick={() => setSceneMemoryOpen((open) => !open)}
+            aria-expanded={sceneMemoryOpen}
+            aria-controls="scene-memory-content"
+          >
+            <h2 className="sec-title">5. SCENE MEMORY</h2>
+            <ChevronDown className={sceneMemoryOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
+          </button>
+          {sceneMemoryOpen && (
+            <div id="scene-memory-content" className="mt-3">
+              <textarea readOnly aria-label="Previous Scene Memory" className="field min-h-24 opacity-90" value={prevMemory} placeholder="No previous scene memory." />
+              {s.active > 0 && !prevMemory.trim() && (
+                <p role="alert" className="mt-2 rounded-md border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-sm">
+                  Warning: Previous Scene Ending Memory is empty. Continuity details will be missing; ChatGPT will not be asked to invent events.
+                </p>
+              )}
+              <div className="mt-3">
+                <div className="label">ENDING MEMORY ({scene.memory.length.toLocaleString("en-US")} characters)</div>
+                <textarea aria-label="Current Scene Ending Memory" className="field min-h-24" value={scene.memory} onChange={(e) => patchScene({ memory: e.target.value })} placeholder="Paste [SCENE_MEMORY]..." />
+              </div>
             </div>
-            <textarea
-              aria-label="Current Scene Ending Memory"
-              className="field min-h-24"
-              maxLength={500}
-              value={scene.memory}
-              onChange={(e) => patchScene({ memory: e.target.value })}
-              placeholder="Paste [SCENE_MEMORY]..."
-            />
-          </div>
+          )}
         </section>
           <div className="flex flex-wrap gap-2">
             <button
