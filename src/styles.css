@@ -174,3 +174,24 @@
 .btn-accent { @apply bg-accent text-accent-foreground hover:opacity-90; }
 .btn-ghost { @apply border border-border bg-secondary hover:border-primary; }
 .btn-danger { @apply bg-destructive text-destructive-foreground hover:opacity-90; }
+
+
+/* Compact, responsive Command Studio layout */
+@layer components {
+  .hint { display: none; }
+  .label { @apply mb-1 text-xs font-semibold; }
+  .field { @apply rounded-md p-2.5 text-sm; }
+  .tab, .chip { @apply px-2.5 py-1 text-xs; }
+  .btn { @apply rounded-md px-3 py-1.5 text-xs; }
+  .card-blue, .card-green { @apply rounded-lg p-3 shadow-sm; }
+}
+@media (max-width: 639px) {
+  main { padding: 0.75rem !important; }
+  main > div { gap: 0.75rem !important; }
+  main section { min-width: 0; }
+  main textarea { font-size: 13px; }
+}
+@media (min-width: 1280px) {
+  main > div { gap: 1rem; }
+  .card-blue, .card-green { padding: 1rem; }
+}
