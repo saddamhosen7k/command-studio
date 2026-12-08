@@ -495,7 +495,7 @@ function Index() {
           <p className="hint">এই সংস্করণে আপনার Project এই Browser-এর Local Storage-এ স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়। অন্য ডিভাইসে নেওয়ার জন্য JSON Backup Download করে Restore করুন। Google Sheets Sync পরবর্তী নিরাপদ সংস্করণে যুক্ত হবে।</p>
           <p role="status" className="text-sm text-muted-foreground">{loaded ? "লোকাল Auto Save চালু আছে।" : "আগের Draft লোড হচ্ছে..."}</p>
           <div className="rounded-lg border border-border bg-background/40 p-3 text-sm">
-            <p className="font-medium">বর্তমান Project: {s.projectId || LOCAL_PROJECT_ID}</p>
+            <p className="font-medium">বর্তমান Project: Command Studio</p>
             <p className="mt-1 text-muted-foreground">Scene, Master Lock, Voice Lock, Character selection এবং Prompt এই Browser-এ সংরক্ষিত থাকবে। Browser data মুছে ফেললে JSON Backup থেকে Restore করতে হবে।</p>
           </div>
         </section>
