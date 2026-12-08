@@ -360,7 +360,7 @@ function Index() {
 
   return (
     <main className="min-h-screen bg-background px-3 py-4 text-foreground sm:px-4 sm:py-5">
-      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-3">
+      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-2 xl:grid-cols-2">
         <header className="flex flex-wrap items-center justify-between gap-3 ">
           <div className="min-w-0">
             <h1 className="text-xl font-bold sm:text-2xl">Command Studio</h1>
@@ -536,7 +536,7 @@ function Index() {
 
         </div>
         <div className="contents">
-        <section className="card-green min-w-0 xl:col-span-2">
+        <section className="card-green min-w-0">
           <h2 className="sec-title">PROMPTS & OUTPUT</h2>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
@@ -654,7 +654,7 @@ function Index() {
 
         </div>
 
-        <div className="min-w-0 ">
+        <div className="min-w-0 xl:col-span-2">
         <section className="card-blue">
           <h2 className="sec-title">SAVE & BACKUP</h2>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
