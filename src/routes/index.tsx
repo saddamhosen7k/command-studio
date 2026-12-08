@@ -494,7 +494,7 @@ function Index() {
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="label">CHATGPT COMMAND ({scene.command.length.toLocaleString("en-US")} characters)</span>
-              <button className="btn btn-ghost px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />Copy Command</button>
+              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />Copy Command</button>
             </div>
             <textarea
               aria-label="ChatGPT Command Output"
@@ -517,13 +517,6 @@ function Index() {
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="label">REFERENCE ASSETS</span>
-              <button
-                className="btn btn-ghost px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
-                disabled={!scene.referenceAssets}
-                onClick={() => copy(scene.referenceAssets, "Reference Assets")}
-              >
-                <><ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />Copy</>
-              </button>
             </div>
             <textarea
               aria-label="REFERENCE ASSETS"
@@ -539,11 +532,11 @@ function Index() {
                 IMAGE PROMPT <span className="text-muted-foreground">({scene.image.length.toLocaleString("en-US")} characters)</span>
               </span>
               <button
-                className="btn btn-ghost px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
+                className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                 disabled={!scene.image}
                 onClick={() => copy(scene.image, "Image Prompt")}
               >
-                কপি
+                <><ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />Copy</>
               </button>
             </div>
             <textarea
@@ -562,7 +555,7 @@ function Index() {
                 </span>
               </span>
               <button
-                className="btn btn-ghost px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
+                className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                 disabled={!scene.video || over}
                 onClick={() => copy(scene.video, "Video Prompt", over)}
               >
