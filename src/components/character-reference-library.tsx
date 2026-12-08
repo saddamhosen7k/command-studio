@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { deleteCharacter, listCharacters, nextCharacterRefId, saveCharacter, type CharacterProfile } from "@/lib/character-library";
 import { parseCharacterProfiles, upsertProfilesByRefId } from "@/lib/character-import";
@@ -95,9 +96,9 @@ export function CharacterReferenceLibrary({ selectedIds, onSelectedIdsChange }: 
       >
         <span className="min-w-0">
           <span className="sec-title block">Character Library</span>
-          <span className="hint block">Select characters for this story · {profiles.length} Characters</span>
+          {isOpen && <span className="hint block">Select characters for this story · {profiles.length} Characters</span>}
         </span>
-        <span className="shrink-0 text-sm font-semibold" aria-hidden="true">{isOpen ? "▲" : "▼"}</span>
+        <ChevronDown className={isOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
       </button>
       {isOpen && <>
       {draft && <div className="rounded-lg border border-primary/30 bg-background/40 p-3 space-y-3">
