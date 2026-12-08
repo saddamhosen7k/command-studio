@@ -308,7 +308,6 @@ function Index() {
   }
 
   function removeActiveScene() {
-    if (false) return;
     const sceneNumber = s.active + 1;
     const message = s.scenes.length === 1
       ? `Scene ${String(sceneNumber).padStart(2, "0")} মুছে দিলে একটি নতুন খালি Scene থাকবে। নিশ্চিত?`
@@ -350,7 +349,7 @@ function Index() {
           <div className="min-w-0">
             <h1 className="text-xl font-bold sm:text-2xl">Command Studio</h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              ১) Command Copy করুন → ২) ChatGPT-তে Paste করুন → ৩) ChatGPT-এর লেখা Prompt এখানে Paste করে সংরক্ষণ করুন।
+              Command Copy → ChatGPT → Result Paste
             </p>
           </div>
           <FormCommandCopyButton />
@@ -359,11 +358,8 @@ function Index() {
         <div className="flex min-w-0 flex-col gap-4">
         <section className="card-blue">
           <h2 className="sec-title">১. মাস্টার ভিজ্যুয়াল লক</h2>
-          <p className="hint">
-            চরিত্র, পোশাক, স্টাইল, আলো — একবার লিখুন। ব্রাউজারে Draft হিসেবে থাকবে।
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            লোকাল Draft নিজে থেকে রাখা হয়; নিচের বাটনে চাপলে তবেই সংরক্ষণ হবে।
+          <p className="hint text-xs">
+            সব Scene-এর জন্য স্থায়ী Visual Rules লিখুন।
           </p>
           <textarea
             className="field min-h-32"
@@ -375,7 +371,7 @@ function Index() {
             <div className="min-w-0 rounded-lg border border-border bg-background/30 p-3">
               <h3 className="label">গ্লোবাল ভয়েস লক (Voice Lock)</h3>
               <p className="hint mb-2">
-                সব Scene-এ একই কণ্ঠের পরিচয়, পিচ ও উচ্চারণ বজায় রাখুন।
+                সব Scene-এর কণ্ঠ, পিচ ও উচ্চারণ একই রাখুন।
               </p>
               <textarea
                 aria-label="গ্লোবাল ভয়েস লক"
@@ -403,7 +399,6 @@ function Index() {
                 key={i}
                 role="tab"
                 aria-selected={i === s.active}
-                disabled={false}
                 onClick={() => { setChatGPTResult(""); setS((st) => ({ ...st, active: i })); }}
                 className={i === s.active ? "tab tab-on" : "tab"}
               >
@@ -413,7 +408,6 @@ function Index() {
             <button
               type="button"
               className="tab border border-destructive/50 text-destructive hover:bg-destructive/10"
-              disabled={false}
               onClick={removeActiveScene}
               aria-label="Remove active Scene"
             >
@@ -491,20 +485,18 @@ function Index() {
 
 
         <section className="card-blue">
-          <h2 className="sec-title">৪. Project Save & Load</h2>
-          <p className="hint">এই সংস্করণে আপনার Project এই Browser-এর Local Storage-এ স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়। অন্য ডিভাইসে নেওয়ার জন্য JSON Backup Download করে Restore করুন। Google Sheets Sync পরবর্তী নিরাপদ সংস্করণে যুক্ত হবে।</p>
-          <p role="status" className="text-sm text-muted-foreground">{loaded ? "লোকাল Auto Save চালু আছে।" : "আগের Draft লোড হচ্ছে..."}</p>
+          <h2 className="sec-title">৪. Backup & Restore</h2>
+          <p className="hint">Auto Save চালু। অন্য ডিভাইসে নিতে JSON Backup ব্যবহার করুন।</p>
+          <p role="status" className="text-sm text-muted-foreground">{loaded ? "Auto Saved" : "লোড হচ্ছে..."}</p>
           <div className="rounded-lg border border-border bg-background/40 p-3 text-sm">
             <p className="font-medium">বর্তমান Project: Command Studio</p>
-            <p className="mt-1 text-muted-foreground">Scene, Master Lock, Voice Lock, Character selection এবং Prompt এই Browser-এ সংরক্ষিত থাকবে। Browser data মুছে ফেললে JSON Backup থেকে Restore করতে হবে।</p>
+            <p className="mt-1 text-xs text-muted-foreground">Browser data মুছে গেলে Backup থেকে Restore করুন।</p>
           </div>
         </section>
 
         <section className="card-blue">
           <h2 className="sec-title">৫. আগের দৃশ্যের মেমোরি</h2>
-          <p className="hint">
-            এখানে আগের দৃশ্যের সংরক্ষিত শেষ অবস্থা দেখাবে। প্রথম দৃশ্যে আগের মেমোরি থাকবে না।
-          </p>
+          
           <textarea
             readOnly
             aria-label="আগের দৃশ্যের মেমোরি"
@@ -547,16 +539,16 @@ function Index() {
               onChange={(e) => patchScene({ command: e.target.value })}
               placeholder="উপরে ChatGPT Command তৈরি করুন বাটনে চাপলে সম্পূর্ণ Command এখানে থাকবে। Copy করে ChatGPT-তে Paste করুন।"
             />
-            <p className="hint mt-1">Command কপি করে ChatGPT-তে Paste ও Send করুন। এটি শুধু Command কপি করে; ChatGPT-তে স্বয়ংক্রিয় API call বা Image/Video generation করে না।</p>
+            <p className="hint mt-1 text-xs">Copy → ChatGPT-তে Paste করুন।</p>
           </div>
           <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 space-y-2">
             <label className="label" htmlFor="chatgpt-full-result">বর্তমান Scene-এর ChatGPT Result Paste করুন</label>
             <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-36 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="ChatGPT-তে Command পাঠিয়ে যে চারটি tagged block পাবেন, সম্পূর্ণ উত্তর এখানে Paste করুন..." />
             <div className="flex flex-wrap gap-2">
-              <button className="btn btn-accent" disabled={!chatGPTResult.trim() || false} onClick={pasteChatGPTResult}>এই Scene-এর খালি Prompt Fill করুন</button>
+              <button className="btn btn-accent" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>এই Scene-এর খালি Prompt Fill করুন</button>
               <button className="btn btn-ghost" disabled={!chatGPTResult} onClick={() => setChatGPTResult("")}>Paste Box পরিষ্কার</button>
             </div>
-            <p className="hint">এই বক্সের Result শুধু বর্তমানে খোলা Scene-এ বসবে। Image Prompt, Video Prompt, Reference Assets ও Memory-এর যে ঘর খালি আছে শুধু সেগুলো পূরণ হবে; আগে থেকে লেখা কোনো তথ্য বদলাবে না এবং অন্য Scene-এ যাবে না।</p>
+            <p className="hint">শুধু বর্তমান Scene-এর খালি Prompt ঘরগুলো পূরণ হবে। আগের লেখা বদলাবে না।</p>
           </div>
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
