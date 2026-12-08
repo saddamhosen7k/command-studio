@@ -360,8 +360,8 @@ function Index() {
 
   return (
     <main className="min-h-screen bg-background px-3 py-4 text-foreground sm:px-4 sm:py-5">
-      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-3 xl:grid-cols-2">
-        <header className="flex flex-wrap items-center justify-between gap-3 xl:col-span-2">
+      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-3">
+        <header className="flex flex-wrap items-center justify-between gap-3 ">
           <div className="min-w-0">
             <h1 className="text-xl font-bold sm:text-2xl">Command Studio</h1>
           </div>
@@ -377,7 +377,7 @@ function Index() {
             aria-expanded={masterLockOpen}
             aria-controls="master-visual-lock-content"
           >
-            <h2 className="sec-title">1. MASTER VISUAL LOCK</h2>
+            <h2 className="sec-title">MASTER VISUAL LOCK</h2>
             <ChevronDown className={masterLockOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
           </button>
           <div className={masterLockOpen ? "mt-3 grid grid-cols-1 items-start gap-3 lg:grid-cols-2" : "mt-3 grid grid-cols-1 items-start gap-3"}>
@@ -436,8 +436,8 @@ function Index() {
           </div>
         </section>
 
-        <section className="card-green min-w-0 xl:col-span-1">
-          <h2 className="sec-title">2. SCENE STORY</h2>
+        <section className="card-green min-w-0 ">
+          <h2 className="sec-title">SCENE STORY</h2>
           <div className="flex flex-wrap gap-2" role="tablist">
             {s.scenes.map((_, i) => (
               <button
@@ -537,7 +537,7 @@ function Index() {
         </div>
         <div className="contents">
         <section className="card-green min-w-0 xl:col-span-2">
-          <h2 className="sec-title">3. PROMPTS & OUTPUT</h2>
+          <h2 className="sec-title">PROMPTS & OUTPUT</h2>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
             <div className="flex flex-col gap-1">
@@ -610,7 +610,7 @@ function Index() {
             aria-expanded={sceneMemoryOpen}
             aria-controls="scene-memory-content"
           >
-            <h2 className="sec-title">4. SCENE MEMORY</h2>
+            <h2 className="sec-title">SCENE MEMORY</h2>
             <ChevronDown className={sceneMemoryOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
           </button>
           {sceneMemoryOpen && (
@@ -654,9 +654,9 @@ function Index() {
 
         </div>
 
-        <div className="min-w-0 xl:col-span-2 2xl:col-span-3">
+        <div className="min-w-0 ">
         <section className="card-blue">
-          <h2 className="sec-title">5. SAVE & BACKUP</h2>
+          <h2 className="sec-title">SAVE & BACKUP</h2>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
             <div className="min-w-0">
               <p className="text-sm font-medium">Auto Save</p>
