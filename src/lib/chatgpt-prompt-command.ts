@@ -177,11 +177,12 @@ ${STORY_PROMPT_RULES}
 Return exactly FOUR tagged blocks in this order inside ONE fenced code block, with no introduction or extra text. There are exactly TWO actual written prompts: IMAGE_PROMPT and VIDEO_AUDIO_PROMPT. REFERENCE_ASSETS and SCENE_MEMORY are metadata, not extra prompts. Use exact headers [REFERENCE_ASSETS], [IMAGE_PROMPT], [VIDEO_AUDIO_PROMPT], [SCENE_MEMORY].
 
 [REFERENCE_ASSETS]
-List EVERY relevant asset the user must attach manually for this CURRENT SCENE. There is no arbitrary maximum number of assets or references; do not cap, truncate or omit relevant supplied references to meet a count:
-- Only each character detected as relevant to THIS CURRENT SCENE: exact REF-ID and name, followed by "Attach the matching character reference image manually in your chosen image/video tool." Never list unrelated members of the story-wide selection.
-- Any location or prop reference explicitly supplied in the story or Master Lock.
-- If this is not the first Scene, include the immediately previous Scene's final frame/image only when it materially helps preserve visual or spatial continuity; otherwise state that it is not needed.
-- If no specific asset is available, say so plainly. Never claim an image is attached or visible when it is not.
+Output ONLY the reference assets that are genuinely needed to create THIS CURRENT SCENE. Keep this block short, clean and list-only:
+- Character: exact character name + exact REF-ID (only if that character is visible, speaking or directly participating in this Scene).
+- Location: exact location name + exact REF-ID, only when a location reference was explicitly supplied and is needed for this Scene.
+- Prop: exact prop name + exact REF-ID, only when a supplied prop reference is needed for this Scene.
+- Previous-scene final frame: include only when essential for visual/spatial continuity and an actual reference exists.
+Do NOT add explanations, attachment instructions, descriptions, generic notes, headings for unused asset types, "not needed" statements, or unrelated references. Do NOT invent names or REF-IDs. If no supplied reference is needed, leave this block empty after [REFERENCE_ASSETS].
 
 [IMAGE_PROMPT]
 Write one standalone, exceptionally detailed, production-grade image-generation prompt matching the exact user-requested visual medium and style. NO CHARACTER LIMIT, NO TARGET LENGTH, NO COMPRESSION, NO TRUNCATION. This applies to both character reference image prompts and scene image prompts. Include every useful supplied identity/anatomy/material/texture/face/body/outfit/accessory lock; all relevant exact REF-IDs and every relevant supplied reference asset without an arbitrary reference-count cap; location; decisive moment; composition; action; environment; foreground/midground/background; props; camera/framing/lens/focus/depth of field; lighting/shadows; material response; micro-textures; atmosphere; continuity; and aspect ratio ${input.ratio}. Use as much detail as genuinely needed for the highest achievable image fidelity in the user's image tool. For character reference imagery, describe all visible stable identifying features in exceptional detail and prioritize clear, faithful reference presentation. One coherent image only, never a collage/storyboard unless explicitly requested. Do not invent missing traits or impose human anatomy, live-action or photorealism on an incompatible requested style. Never shorten this prompt to match the video prompt limit.
