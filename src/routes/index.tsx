@@ -501,7 +501,7 @@ function Index() {
               onClick={splitCurrentStoryIntoScenes}
               title="Scene 01:, Screen 01: বা স্কিন ১: heading দিয়ে লেখা গল্প আলাদা Tab-এ ভাগ করুন"
             >
-              গল্পকে Scene-এ ভাগ করুন
+              Split Scenes
             </button>
             <button
               className="btn btn-ghost"
