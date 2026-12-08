@@ -369,7 +369,7 @@ function Index() {
         </header>
 
         <div className="contents">
-        <section className="card-blue min-w-0 xl:col-span-1">
+        <section className="card-blue min-w-0 xl:col-span-2">
           <button
             type="button"
             className="flex w-full items-center justify-between gap-3 text-left"
@@ -380,27 +380,30 @@ function Index() {
             <h2 className="sec-title">1. MASTER VISUAL LOCK</h2>
             <ChevronDown className={masterLockOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
           </button>
-          {masterLockOpen && (
-            <div id="master-visual-lock-content" className="mt-3">
-              <textarea
-                className="field min-h-32"
-                value={s.masterLock}
-                onChange={(e) => setS((st) => ({ ...st, masterLock: e.target.value }))}
-                placeholder="Paste Master Visual Lock..."
-              />
-            </div>
-          )}
-          <div className="mt-3 rounded-lg border border-border bg-background/20 p-2">
-            <div className="label">REFERENCE ASSETS</div>
-            <div
-              aria-label="Reference Assets — view only"
-              aria-readonly="true"
-              className="mt-2 min-h-10 whitespace-pre-wrap break-words rounded-md border border-border/70 bg-background/40 px-3 py-2 text-xs text-muted-foreground select-none"
-            >
-              {scene.referenceAssets || "No reference assets listed yet."}
+          <div className="mt-3 grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
+            {masterLockOpen && (
+              <div id="master-visual-lock-content" className="min-w-0">
+                <div className="label">MASTER VISUAL LOCK DETAILS</div>
+                <textarea
+                  className="field min-h-24"
+                  value={s.masterLock}
+                  onChange={(e) => setS((st) => ({ ...st, masterLock: e.target.value }))}
+                  placeholder="Paste Master Visual Lock..."
+                />
+              </div>
+            )}
+            <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
+              <div className="label">REFERENCE ASSETS</div>
+              <div
+                aria-label="Reference Assets — view only"
+                aria-readonly="true"
+                className="mt-1 min-h-10 max-h-28 overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-border/70 bg-background/40 px-3 py-2 text-xs text-muted-foreground select-none"
+              >
+                {scene.referenceAssets || "No reference assets listed yet."}
+              </div>
             </div>
           </div>
-          <div className="mt-4 grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
+          <div className="mt-3 grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
             <div className="card-blue min-w-0">
               <button
                 type="button"
