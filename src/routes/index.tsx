@@ -510,36 +510,37 @@ function Index() {
         <div className="flex min-w-0 flex-col gap-4">
         <section className="card-green">
           <h2 className="sec-title">3. PROMPTS & OUTPUT</h2>
-          <div>
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          <div className="min-w-0">
             <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="label">CHATGPT COMMAND ({scene.command.length.toLocaleString("en-US")})</span>
+              <span className="label">3.1 CHATGPT COMMAND ({scene.command.length.toLocaleString("en-US")})</span>
               <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy Command</button>
             </div>
             <textarea
               aria-label="ChatGPT Command Output"
-              className="field min-h-48 font-mono text-xs leading-relaxed"
+              className="field min-h-28 font-mono text-xs leading-relaxed"
               value={scene.command}
               onChange={(e) => patchScene({ command: e.target.value })}
               placeholder="Generate command, then copy to ChatGPT."
             />
             <p className="hint mt-1 text-xs">Copy → ChatGPT-তে Paste করুন।</p>
           </div>
-          <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 space-y-2">
-            <label className="label" htmlFor="chatgpt-full-result">CHATGPT RESULT</label>
-            <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-36 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="Paste complete ChatGPT result..." />
+          <div className="min-w-0 rounded-lg border border-primary/30 bg-primary/5 p-3 space-y-2">
+            <label className="label" htmlFor="chatgpt-full-result">3.2 CHATGPT RESULT</label>
+            <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-28 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="Paste complete ChatGPT result..." />
             <div className="flex flex-wrap gap-2">
               <button className="btn btn-accent" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>FILL EMPTY FIELDS</button>
               <button className="btn btn-ghost" disabled={!chatGPTResult} onClick={() => setChatGPTResult("")}>CLEAR</button>
             </div>
             <p className="hint">শুধু বর্তমান Scene-এর খালি Prompt ঘরগুলো পূরণ হবে। আগের লেখা বদলাবে না।</p>
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="label">REFERENCE ASSETS</span>
+              <span className="label">3.3 REFERENCE ASSETS</span>
             </div>
             <textarea
               aria-label="REFERENCE ASSETS"
-              className="field min-h-28"
+              className="field min-h-20"
               value={scene.referenceAssets}
               onChange={(e) => patchScene({ referenceAssets: e.target.value })}
               placeholder="Paste [REFERENCE_ASSETS]..."
@@ -548,7 +549,7 @@ function Index() {
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="label">
-                IMAGE PROMPT <span className="text-muted-foreground">({scene.image.length.toLocaleString("en-US")} characters)</span>
+                3.4 IMAGE PROMPT <span className="text-muted-foreground">({scene.image.length.toLocaleString("en-US")} characters)</span>
               </span>
               <button
                 className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
@@ -560,15 +561,15 @@ function Index() {
             </div>
             <textarea
               aria-label="IMAGE PROMPT"
-              className="field min-h-40"
+              className="field min-h-24"
               value={scene.image}
               onChange={(e) => patchScene({ image: e.target.value })}
             />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="label">
-                VIDEO + AUDIO PROMPT{" "}
+                3.5 VIDEO + AUDIO PROMPT{" "}
                 <span className={over ? "font-bold text-destructive" : "text-muted-foreground"}>
                   ({videoLen.toLocaleString("en-US")}/{VIDEO_LIMIT.toLocaleString("en-US")} characters)
                 </span>
@@ -583,7 +584,7 @@ function Index() {
             </div>
             <textarea
               aria-label="ভিডিও প্রম্পট"
-              className="field min-h-56"
+              className="field min-h-32"
               value={scene.video}
               onChange={(e) => patchScene({ video: e.target.value })}
             />
@@ -603,7 +604,8 @@ function Index() {
               </p>
             )}
           </div>
-        <section className="card-blue">
+          </div>
+          <section className="card-blue lg:col-span-2">
           <button
             type="button"
             className="flex w-full items-center justify-between gap-3 text-left"
@@ -628,7 +630,7 @@ function Index() {
               </div>
             </div>
           )}
-        </section>
+          </section>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
