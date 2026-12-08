@@ -15,12 +15,12 @@ import { exportCharacterLibrary, restoreCharacterLibrary, listCharacters } from 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Story Command Studio" },
+      { title: "Command Studio" },
       {
         name: "description",
         content: "গল্প ও Character Lock সাজিয়ে ChatGPT Command তৈরি করুন; ChatGPT থেকে Prompt নিয়ে এখানে সংরক্ষণ করুন।",
       },
-      { property: "og:title", content: "Story Command Studio" },
+      { property: "og:title", content: "Command Studio" },
       {
         property: "og:description",
         content: "গল্প ও Character Lock সাজিয়ে ChatGPT Command তৈরি করুন; ChatGPT থেকে Prompt নিয়ে এখানে সংরক্ষণ করুন।",
@@ -348,7 +348,7 @@ function Index() {
       <div className="mx-auto grid max-w-screen-2xl grid-cols-1 items-start gap-4 xl:grid-cols-2">
         <header className="flex flex-wrap items-center justify-between gap-3 xl:col-span-2">
           <div className="min-w-0">
-            <h1 className="text-xl font-bold sm:text-2xl">Story Command Studio</h1>
+            <h1 className="text-xl font-bold sm:text-2xl">Command Studio</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               ১) Command Copy করুন → ২) ChatGPT-তে Paste করুন → ৩) ChatGPT-এর লেখা Prompt এখানে Paste করে সংরক্ষণ করুন।
             </p>
