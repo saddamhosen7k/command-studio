@@ -1,6 +1,5 @@
 "use client";
 
-import { Copy } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
@@ -197,12 +196,8 @@ export function FormCommandCopyButton() {
       size="sm"
       className="h-8 min-h-0 shrink-0 flex-row items-center gap-1.5 rounded-lg border-primary/40 bg-card px-2.5 py-1 text-left shadow-sm transition-colors hover:border-primary hover:bg-primary/5"
       onClick={() => void copyCommand()}
-      title="Form Fill — ChatGPT setup command কপি করুন"
+      title="ChatGPT setup command কপি করুন"
     >
-      <span className="text-[11px] font-semibold leading-none tracking-wide text-foreground">FORM FILL</span>
-      <span className="inline-flex size-6 items-center justify-center rounded-md bg-primary/10 text-primary">
-        <Copy className="size-4" />
-      </span>
       <span className="text-[11px] font-medium leading-none">Copy</span>
     </Button>
   );
