@@ -361,15 +361,12 @@ function Index() {
   return (
     <main className="min-h-screen bg-background px-3 py-4 text-foreground sm:px-4 sm:py-5">
       <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-2 xl:grid-cols-2">
-        <header className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-3 py-2.5 shadow-sm">
-          <div className="min-w-0">
-            <h1 className="text-xl font-bold sm:text-2xl">Command Studio</h1>
-          </div>
-          <FormCommandCopyButton />
-        </header>
-
         <div className="contents">
         <section className="card-blue min-w-0 xl:col-span-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-2">
+            <h1 className="text-xl font-bold sm:text-2xl">Command Studio</h1>
+            <FormCommandCopyButton />
+          </div>
           <button
             type="button"
             className="flex w-full items-center justify-between gap-3 text-left"
