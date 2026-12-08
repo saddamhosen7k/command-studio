@@ -348,9 +348,6 @@ function Index() {
         <header className="flex flex-wrap items-center justify-between gap-3 xl:col-span-2">
           <div className="min-w-0">
             <h1 className="text-xl font-bold sm:text-2xl">Command Studio</h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Command Copy → ChatGPT → Result Paste
-            </p>
           </div>
           <FormCommandCopyButton />
         </header>
@@ -642,7 +639,7 @@ function Index() {
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
             <div className="min-w-0">
               <p className="text-sm font-medium">Command Studio</p>
-              <p role="status" className="text-[11px] text-muted-foreground">{loaded ? "✓ Auto Saved · এই Browser" : "লোড হচ্ছে..."}</p>
+              <p role="status" className="text-[11px] text-muted-foreground">{loaded ? "✓ Auto Save" : "লোড হচ্ছে..."}</p>
             </div>
             <div className="flex flex-wrap gap-1.5">
               <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে ব্যবহার করা যাবে" aria-label="Google Sheets Current Scene Save">
