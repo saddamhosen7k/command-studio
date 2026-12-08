@@ -82,6 +82,8 @@ function Index() {
   const [voiceLockOpen, setVoiceLockOpen] = useState(false);
   const [imagePromptOpen, setImagePromptOpen] = useState(false);
   const [videoPromptOpen, setVideoPromptOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [chatGPTResultOpen, setChatGPTResultOpen] = useState(false);
   const restoreInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -146,7 +148,7 @@ function Index() {
   const over = videoLen > VIDEO_LIMIT;
   const missing = scene.video ? missingDialogues(scene.story, scene.video) : [];
 
-  function pasteChatGPTResult() {
+  async function pasteFromClipboard() {\n    try {\n      const text = await navigator.clipboard.readText();\n      if (!text) { toast.info("Clipboard is empty."); return; }\n      setChatGPTResult(text);\n      setChatGPTResultOpen(true);\n      toast.success("ChatGPT Result pasted from clipboard.");\n    } catch {\n      toast.error("Clipboard access was blocked. Click the result box and press Ctrl+V.");\n    }\n  }\n\n  function pasteChatGPTResult() {
     const targetIndex = s.active;
     const parsed = parseChatGPTResult(chatGPTResult);
     if (!parsed.found.length) {
@@ -513,32 +515,39 @@ function Index() {
         <section className="card-green">
           <h2 className="sec-title">3. PROMPTS & OUTPUT</h2>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-          <div className="min-w-0">
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="label">3.1 CHATGPT COMMAND ({scene.command.length.toLocaleString("en-US")})</span>
+          <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
+            <div className="flex items-center justify-between gap-2">
+              <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setCommandOpen((open) => !open)} aria-expanded={commandOpen} aria-controls="chatgpt-command-content">
+                <span className="label">CHATGPT COMMAND ({scene.command.length.toLocaleString("en-US")})</span>
+                <ChevronDown className={commandOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
+              </button>
               <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy Command</button>
             </div>
-            <textarea
-              aria-label="ChatGPT Command Output"
-              className="field min-h-28 font-mono text-xs leading-relaxed"
-              value={scene.command}
-              onChange={(e) => patchScene({ command: e.target.value })}
-              placeholder="Generate command, then copy to ChatGPT."
-            />
-            <p className="hint mt-1 text-xs">Copy → ChatGPT-তে Paste করুন।</p>
+            {commandOpen && <div id="chatgpt-command-content" className="mt-2">
+              <textarea aria-label="ChatGPT Command Output" className="field min-h-28 font-mono text-xs leading-relaxed" value={scene.command} onChange={(e) => patchScene({ command: e.target.value })} placeholder="Generate command, then copy to ChatGPT." />
+              <p className="hint mt-1 text-xs">Copy → ChatGPT-তে Paste করুন।</p>
+            </div>}
           </div>
           <div className="min-w-0 rounded-lg border border-primary/30 bg-primary/5 p-3 space-y-2">
-            <label className="label" htmlFor="chatgpt-full-result">3.2 CHATGPT RESULT</label>
-            <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-28 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="Paste complete ChatGPT result..." />
-            <div className="flex flex-wrap gap-2">
-              <button className="btn btn-accent" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>FILL EMPTY FIELDS</button>
-              <button className="btn btn-ghost" disabled={!chatGPTResult} onClick={() => setChatGPTResult("")}>CLEAR</button>
+            <div className="flex items-center justify-between gap-2">
+              <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setChatGPTResultOpen((open) => !open)} aria-expanded={chatGPTResultOpen} aria-controls="chatgpt-result-content">
+                <span className="label">CHATGPT RESULT ({chatGPTResult.length.toLocaleString("en-US")})</span>
+                <ChevronDown className={chatGPTResultOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
+              </button>
             </div>
-            <p className="hint">শুধু বর্তমান Scene-এর খালি Prompt ঘরগুলো পূরণ হবে। আগের লেখা বদলাবে না।</p>
+            {chatGPTResultOpen && <div id="chatgpt-result-content" className="space-y-2">
+              <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-28 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="Paste complete ChatGPT result..." />
+              <div className="flex flex-wrap justify-end gap-2">
+                <button className="btn btn-ghost" onClick={pasteFromClipboard}>PASTE RESULT</button>
+                <button className="btn btn-accent" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>FILL EMPTY FIELDS</button>
+                <button className="btn btn-ghost" disabled={!chatGPTResult} onClick={() => setChatGPTResult("")}>CLEAR</button>
+              </div>
+              <p className="hint">শুধু বর্তমান Scene-এর খালি Prompt ঘরগুলো পূরণ হবে। আগের লেখা বদলাবে না।</p>
+            </div>}
           </div>
           <div className="min-w-0">
             <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="label">3.3 REFERENCE ASSETS</span>
+              <span className="label">REFERENCE ASSETS</span>
             </div>
             <textarea
               aria-label="REFERENCE ASSETS"
@@ -551,7 +560,7 @@ function Index() {
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
             <div className="flex items-center justify-between gap-2">
               <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setImagePromptOpen((open) => !open)} aria-expanded={imagePromptOpen} aria-controls="image-prompt-content">
-                <span className="label">3.4 IMAGE PROMPT ({scene.image.length.toLocaleString("en-US")} characters)</span>
+                <span className="label">IMAGE PROMPT ({scene.image.length.toLocaleString("en-US")} characters)</span>
                 <ChevronDown className={imagePromptOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
               <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.image} onClick={() => copy(scene.image, "Image Prompt")}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
@@ -561,7 +570,7 @@ function Index() {
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
             <div className="flex items-center justify-between gap-2">
               <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setVideoPromptOpen((open) => !open)} aria-expanded={videoPromptOpen} aria-controls="video-prompt-content">
-                <span className="label">3.5 VIDEO + AUDIO PROMPT <span className={over ? "font-bold text-destructive" : "text-muted-foreground"}>({videoLen.toLocaleString("en-US")}/{VIDEO_LIMIT.toLocaleString("en-US")} characters)</span></span>
+                <span className="label">VIDEO + AUDIO PROMPT <span className={over ? "font-bold text-destructive" : "text-muted-foreground"}>({videoLen.toLocaleString("en-US")}/{VIDEO_LIMIT.toLocaleString("en-US")} characters)</span></span>
                 <ChevronDown className={videoPromptOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
               <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.video || over} onClick={() => copy(scene.video, "Video Prompt", over)}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
