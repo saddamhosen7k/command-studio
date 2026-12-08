@@ -155,14 +155,14 @@ function Index() {
     const resultWarnings: string[] = [];
     if (parsed.video !== undefined) {
       if (parsed.video.length > VIDEO_LIMIT) {
-        resultWarnings.push(`ভিডিও প্রম্পট ${VIDEO_LIMIT.toLocaleString("bn-BD")} অক্ষরের বেশি (${parsed.video.length.toLocaleString("bn-BD")}) — এই ঘরে বসানো হয়নি।`);
+        resultWarnings.push(`Video prompt exceeds ${VIDEO_LIMIT.toLocaleString("en-US")} characters (${parsed.video.length.toLocaleString("en-US")}) — it was not inserted.`);
       } else {
         values.video = parsed.video;
       }
     }
     if (parsed.memory !== undefined) {
       if (parsed.memory.length > 500) {
-        resultWarnings.push("Scene Memory ৫০০ অক্ষরের বেশি — কেটে না দিয়ে এই ঘরে বসানো হয়নি।");
+        resultWarnings.push("Scene Memory exceeds 500 characters — it was not inserted or shortened.");
       } else {
         values.memory = parsed.memory;
       }
@@ -295,7 +295,7 @@ function Index() {
     }));
     setError(
       result.droppedVideos.length
-        ? `Scene ${result.droppedVideos.join(", ")}-এর ভিডিও প্রম্পট ৫০০০ অক্ষরের বেশি ছিল — বাদ দেওয়া হয়েছে।`
+        ? `Video prompts in Scene ${result.droppedVideos.join(", ")} exceeded 5,000 characters and were skipped.`
         : "",
     );
     toast.success("Backup থেকে ফিরিয়ে আনা হয়েছে");
@@ -328,7 +328,7 @@ function Index() {
   async function copy(text: string, label: string, block = false) {
     if (!text) return;
     if (block) {
-      toast.error(`ভিডিও প্রম্পট ${VIDEO_LIMIT} অক্ষরের বেশি — কপি বন্ধ`);
+      toast.error(`Video prompt exceeds ${VIDEO_LIMIT} characters — copying is disabled.`);
       return;
     }
     await navigator.clipboard.writeText(text);
@@ -574,7 +574,7 @@ function Index() {
             />
             {over && (
               <p className="mt-1 text-sm text-destructive">
-                ৫০০০ অক্ষরের সীমা পেরিয়েছে — ছোট করুন, তারপর কপি করা যাবে।
+                The 5,000-character limit has been exceeded. Shorten the prompt to enable copying.
               </p>
             )}
             {scene.video && countDialogues(scene.story) > 0 && (
