@@ -80,6 +80,8 @@ function Index() {
   const [sceneMemoryOpen, setSceneMemoryOpen] = useState(false);
   const [masterLockOpen, setMasterLockOpen] = useState(false);
   const [voiceLockOpen, setVoiceLockOpen] = useState(false);
+  const [imagePromptOpen, setImagePromptOpen] = useState(false);
+  const [videoPromptOpen, setVideoPromptOpen] = useState(false);
   const restoreInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -546,63 +548,29 @@ function Index() {
               placeholder="Paste [REFERENCE_ASSETS]..."
             />
           </div>
-          <div>
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="label">
-                3.4 IMAGE PROMPT <span className="text-muted-foreground">({scene.image.length.toLocaleString("en-US")} characters)</span>
-              </span>
-              <button
-                className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
-                disabled={!scene.image}
-                onClick={() => copy(scene.image, "Image Prompt")}
-              >
-                <><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</>
+          <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
+            <div className="flex items-center justify-between gap-2">
+              <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setImagePromptOpen((open) => !open)} aria-expanded={imagePromptOpen} aria-controls="image-prompt-content">
+                <span className="label">3.4 IMAGE PROMPT ({scene.image.length.toLocaleString("en-US")} characters)</span>
+                <ChevronDown className={imagePromptOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
+              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.image} onClick={() => copy(scene.image, "Image Prompt")}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
             </div>
-            <textarea
-              aria-label="IMAGE PROMPT"
-              className="field min-h-24"
-              value={scene.image}
-              onChange={(e) => patchScene({ image: e.target.value })}
-            />
+            {imagePromptOpen && <div id="image-prompt-content" className="mt-2"><textarea aria-label="IMAGE PROMPT" className="field min-h-24" value={scene.image} onChange={(e) => patchScene({ image: e.target.value })} /></div>}
           </div>
-          <div className="min-w-0">
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="label">
-                3.5 VIDEO + AUDIO PROMPT{" "}
-                <span className={over ? "font-bold text-destructive" : "text-muted-foreground"}>
-                  ({videoLen.toLocaleString("en-US")}/{VIDEO_LIMIT.toLocaleString("en-US")} characters)
-                </span>
-              </span>
-              <button
-                className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
-                disabled={!scene.video || over}
-                onClick={() => copy(scene.video, "Video Prompt", over)}
-              >
-                <><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</>
+          <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
+            <div className="flex items-center justify-between gap-2">
+              <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setVideoPromptOpen((open) => !open)} aria-expanded={videoPromptOpen} aria-controls="video-prompt-content">
+                <span className="label">3.5 VIDEO + AUDIO PROMPT <span className={over ? "font-bold text-destructive" : "text-muted-foreground"}>({videoLen.toLocaleString("en-US")}/{VIDEO_LIMIT.toLocaleString("en-US")} characters)</span></span>
+                <ChevronDown className={videoPromptOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
+              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.video || over} onClick={() => copy(scene.video, "Video Prompt", over)}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
             </div>
-            <textarea
-              aria-label="ভিডিও প্রম্পট"
-              className="field min-h-32"
-              value={scene.video}
-              onChange={(e) => patchScene({ video: e.target.value })}
-            />
-            {over && (
-              <p className="mt-1 text-sm text-destructive">
-                The 5,000-character limit has been exceeded. Shorten the prompt to enable copying.
-              </p>
-            )}
-            {scene.video && countDialogues(scene.story) > 0 && (
-              <p
-                data-testid="dialogue-check"
-                className={`mt-1 text-sm ${missing.length ? "text-destructive" : "text-muted-foreground"}`}
-              >
-                {missing.length
-                  ? `সংলাপ যাচাই: ${missing.length}টি লাইন ভিডিও প্রম্পটে হুবহু নেই — ${missing.map((l) => `"${l}"`).join(", ")}`
-                  : "সংলাপ যাচাই: সব বাংলা সংলাপ হুবহু আছে ✓"}
-              </p>
-            )}
+            {videoPromptOpen && <div id="video-prompt-content" className="mt-2">
+              <textarea aria-label="ভিডিও প্রম্পট" className="field min-h-32" value={scene.video} onChange={(e) => patchScene({ video: e.target.value })} />
+              {over && <p className="mt-1 text-sm text-destructive">The 5,000-character limit has been exceeded. Shorten the prompt to enable copying.</p>}
+              {scene.video && countDialogues(scene.story) > 0 && <p data-testid="dialogue-check" className={`mt-1 text-sm ${missing.length ? "text-destructive" : "text-muted-foreground"}`}>{missing.length ? `সংলাপ যাচাই: ${missing.length}টি লাইন ভিডিও প্রম্পটে হুবহু নেই — ${missing.map((l) => `"${l}"`).join(", ")}` : "সংলাপ যাচাই: সব বাংলা সংলাপ হুবহু আছে ✓"}</p>}
+            </div>}
           </div>
           </div>
           <section className="card-blue lg:col-span-2">
