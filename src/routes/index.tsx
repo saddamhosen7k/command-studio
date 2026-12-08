@@ -383,8 +383,8 @@ function Index() {
                 aria-expanded={voiceLockOpen}
                 aria-controls="global-voice-lock-content"
               >
-                <h3 className="label">GLOBAL VOICE LOCK</h3>
-                <ChevronDown className={voiceLockOpen ? "h-4 w-4 shrink-0 rotate-180 transition-transform duration-200" : "h-4 w-4 shrink-0 transition-transform duration-200"} aria-hidden="true" />
+                <h3 className="sec-title">GLOBAL VOICE LOCK</h3>
+                <ChevronDown className={voiceLockOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
               {voiceLockOpen && (
                 <div id="global-voice-lock-content" className="mt-2">
@@ -612,7 +612,7 @@ function Index() {
             aria-controls="scene-memory-content"
           >
             <h2 className="sec-title">5. SCENE MEMORY</h2>
-            <ChevronDown className={sceneMemoryOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
+            <ChevronDown className={sceneMemoryOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
           </button>
           {sceneMemoryOpen && (
             <div id="scene-memory-content" className="mt-3">
