@@ -97,12 +97,12 @@ export function CharacterReferenceLibrary({ selectedIds, onSelectedIdsChange }: 
           <span className="sec-title block">Character Library</span>
           <span className="hint block">Select characters for this story · {profiles.length} Characters</span>
         </span>
-        <span className="shrink-0 text-sm font-semibold">{isOpen ? "Close ▲" : "Open ▼"}</span>
+        <span className="shrink-0 text-sm font-semibold" aria-hidden="true">{isOpen ? "▲" : "▼"}</span>
       </button>
       {isOpen && <>
       <p className="hint">Import characters from ChatGPT. Selected characters are available in every scene.</p>
       <div className="flex flex-wrap gap-2">
-        <button className="btn btn-ghost" type="button" onClick={() => document.getElementById("character-bulk-import")?.scrollIntoView({ behavior: "smooth", block: "center" })}>Bulk Import from ChatGPT</button>
+        <button className="btn btn-ghost" type="button" onClick={() => document.getElementById("character-bulk-import")?.scrollIntoView({ behavior: "smooth", block: "center" })}>Import</button>
       </div>
 
       {draft && <div className="rounded-lg border border-primary/30 bg-background/40 p-3 space-y-3">
