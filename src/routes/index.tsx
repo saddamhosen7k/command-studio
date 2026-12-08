@@ -84,6 +84,7 @@ function Index() {
   const [videoPromptOpen, setVideoPromptOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [chatGPTResultOpen, setChatGPTResultOpen] = useState(false);
+  const [referenceAssetsOpen, setReferenceAssetsOpen] = useState(false);
   const restoreInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -360,16 +361,16 @@ function Index() {
 
   return (
     <main className="min-h-screen bg-background px-4 py-8 text-foreground">
-      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 items-start gap-4 xl:grid-cols-2">
-        <header className="flex flex-wrap items-center justify-between gap-3 xl:col-span-2">
+      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 items-start gap-3 xl:grid-cols-3">
+        <header className="flex flex-wrap items-center justify-between gap-3 xl:col-span-3">
           <div className="min-w-0">
             <h1 className="text-xl font-bold sm:text-2xl">Command Studio</h1>
           </div>
           <FormCommandCopyButton />
         </header>
 
-        <div className="flex min-w-0 flex-col gap-4">
-        <section className="card-blue">
+        <div className="contents">
+        <section className="card-blue min-w-0 xl:col-span-1">
           <button
             type="button"
             className="flex w-full items-center justify-between gap-3 text-left"
@@ -424,7 +425,7 @@ function Index() {
         </section>
 
 
-        <section className="card-green">
+        <section className="card-green min-w-0 xl:col-span-1">
           <h2 className="sec-title">2. SCENE STORY</h2>
           <div className="flex flex-wrap gap-2" role="tablist">
             {s.scenes.map((_, i) => (
@@ -449,7 +450,7 @@ function Index() {
           </div>
           <textarea
             aria-label="দৃশ্যের গল্প"
-            className="field min-h-40"
+            className="field min-h-28"
             value={scene.story}
             
             onChange={(e) => patchScene({ story: e.target.value })}
@@ -523,8 +524,8 @@ function Index() {
 
 
         </div>
-        <div className="flex min-w-0 flex-col gap-4">
-        <section className="card-green">
+        <div className="contents">
+        <section className="card-green min-w-0 xl:col-span-1">
           <h2 className="sec-title">3. PROMPTS & OUTPUT</h2>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
@@ -581,17 +582,12 @@ function Index() {
               {scene.video && countDialogues(scene.story) > 0 && <p data-testid="dialogue-check" className={`mt-1 text-sm ${missing.length ? "text-destructive" : "text-muted-foreground"}`}>{missing.length ? `সংলাপ যাচাই: ${missing.length}টি লাইন ভিডিও প্রম্পটে হুবহু নেই — ${missing.map((l) => `"${l}"`).join(", ")}` : "সংলাপ যাচাই: সব বাংলা সংলাপ হুবহু আছে ✓"}</p>}
             </div>}
           </div>
-          <div className="min-w-0">
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="label">REFERENCE ASSETS</span>
-            </div>
-            <textarea
-              aria-label="REFERENCE ASSETS"
-              className="field min-h-20"
-              value={scene.referenceAssets}
-              onChange={(e) => patchScene({ referenceAssets: e.target.value })}
-              placeholder="Paste [REFERENCE_ASSETS]..."
-            />
+          <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
+            <button type="button" className="flex w-full items-center justify-between gap-2 text-left" onClick={() => setReferenceAssetsOpen((open) => !open)} aria-expanded={referenceAssetsOpen} aria-controls="reference-assets-content">
+              <span className="label">REFERENCE ASSETS ({scene.referenceAssets.length.toLocaleString("en-US")})</span>
+              <ChevronDown className={referenceAssetsOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
+            </button>
+            {referenceAssetsOpen && <div id="reference-assets-content" className="mt-2"><textarea aria-label="REFERENCE ASSETS" className="field min-h-16" value={scene.referenceAssets} onChange={(e) => patchScene({ referenceAssets: e.target.value })} placeholder="Character Name — REF-ID\nLocation Name — REF-ID\nProp Name — REF-ID" /></div>}
           </div>
           </div>
           <section className="card-blue lg:col-span-2">
@@ -645,7 +641,7 @@ function Index() {
         </section>
 
         </div>
-        <div className="xl:col-span-2">
+        <div className="xl:col-span-3">
         <section className="card-blue">
           <h2 className="sec-title">4. SAVE & BACKUP</h2>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
