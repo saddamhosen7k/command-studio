@@ -46,7 +46,7 @@ export function CharacterReferenceLibrary({ selectedIds, onSelectedIdsChange }: 
   useEffect(() => {
     const handleRestore = () => { void refresh().catch((error: unknown) => toast.error(error instanceof Error ? error.message : "Unable to load Character Library.")); };
     window.addEventListener("spm-character-library-updated", handleRestore);
-    void refresh().catch((error: unknown) => toast.error(error instanceof Error ? error.message : "লাইব্রেরি লোড হয়নি"));
+    void refresh().catch((error: unknown) => toast.error(error instanceof Error ? error.message : "Unable to load Character Library."));
     return () => window.removeEventListener("spm-character-library-updated", handleRestore);
   }, []);
 
@@ -106,14 +106,14 @@ export function CharacterReferenceLibrary({ selectedIds, onSelectedIdsChange }: 
       </div>
 
       {draft && <div className="rounded-lg border border-primary/30 bg-background/40 p-3 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2"><strong>Character {String(profiles.length + 1).padStart(2, "0")} — নতুন Profile</strong><span className="hint">সব তথ্য ChatGPT থেকে Paste করতে পারো</span></div>
+        <div className="flex flex-wrap items-center justify-between gap-2"><strong>Character {String(profiles.length + 1).padStart(2, "0")} — Edit Profile</strong><span className="hint">Update character details</span></div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
           <label className="block space-y-1"><span className="label">Character ID</span><input className="field" aria-label="Character ID" value={draft.characterId ?? ""} onChange={(e) => setDraft({ ...draft, characterId: e.target.value })} placeholder="Character 01" /></label>
           <label className="block space-y-1"><span className="label">REF-ID</span><input className="field" aria-label="REF-ID" value={draft.refId} onChange={(e) => setDraft({ ...draft, refId: e.target.value })} placeholder="REF-CHAR-001" /></label>
           <label className="block space-y-1 sm:col-span-1"><span className="label">Character Name</span><input className="field" aria-label="Character Name" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="Character name" /></label>
           {fields.map((field) => <label key={String(field.key)} className={`block space-y-1 ${field.wide ? "sm:col-span-2 xl:col-span-3" : ""}`}>
             <span className="label">{field.label}</span>
-            {field.key === "gender" ? <select className="field" aria-label="Gender" value={String(draft.gender ?? "")} onChange={(e) => setDraft({ ...draft, gender: e.target.value })}><option value="">নির্বাচন করুন</option><option value="Male">Male</option><option value="Female">Female</option></select>
+            {field.key === "gender" ? <select className="field" aria-label="Gender" value={String(draft.gender ?? "")} onChange={(e) => setDraft({ ...draft, gender: e.target.value })}><option value="">Select</option><option value="Male">Male</option><option value="Female">Female</option></select>
               : <textarea className={`field ${field.wide ? "min-h-16" : "min-h-10"}`} aria-label={field.label} value={String(draft[field.key] ?? "")} onChange={(e) => setDraft({ ...draft, [field.key]: e.target.value })} placeholder={field.placeholder} rows={field.wide ? 2 : 1} />}
           </label>)}
         </div>
