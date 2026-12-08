@@ -148,7 +148,19 @@ function Index() {
   const over = videoLen > VIDEO_LIMIT;
   const missing = scene.video ? missingDialogues(scene.story, scene.video) : [];
 
-  async function pasteFromClipboard() {\n    try {\n      const text = await navigator.clipboard.readText();\n      if (!text) { toast.info("Clipboard is empty."); return; }\n      setChatGPTResult(text);\n      setChatGPTResultOpen(true);\n      toast.success("ChatGPT Result pasted from clipboard.");\n    } catch {\n      toast.error("Clipboard access was blocked. Click the result box and press Ctrl+V.");\n    }\n  }\n\n  function pasteChatGPTResult() {
+  async function pasteFromClipboard() {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (!text) { toast.info("Clipboard is empty."); return; }
+      setChatGPTResult(text);
+      setChatGPTResultOpen(true);
+      toast.success("ChatGPT Result pasted from clipboard.");
+    } catch {
+      toast.error("Clipboard access was blocked. Click the result box and press Ctrl+V.");
+    }
+  }
+
+  function pasteChatGPTResult() {
     const targetIndex = s.active;
     const parsed = parseChatGPTResult(chatGPTResult);
     if (!parsed.found.length) {
