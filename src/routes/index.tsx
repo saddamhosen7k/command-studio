@@ -546,7 +546,7 @@ function Index() {
                 <span className="label">CHATGPT RESULT ({chatGPTResult.length.toLocaleString("en-US")})</span>
                 <ChevronDown className={chatGPTResultOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
-              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" onClick={pasteFromClipboard}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>PASTE RESULT</button>
+              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" onClick={pasteFromClipboard}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Paste</button>
             </div>
             {chatGPTResultOpen && <div id="chatgpt-result-content" className="space-y-2">
               <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-28 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="Paste complete ChatGPT result..." />
@@ -556,18 +556,6 @@ function Index() {
               </div>
               <p className="hint">শুধু বর্তমান Scene-এর খালি Prompt ঘরগুলো পূরণ হবে। আগের লেখা বদলাবে না।</p>
             </div>}
-          </div>
-          <div className="min-w-0">
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="label">REFERENCE ASSETS</span>
-            </div>
-            <textarea
-              aria-label="REFERENCE ASSETS"
-              className="field min-h-20"
-              value={scene.referenceAssets}
-              onChange={(e) => patchScene({ referenceAssets: e.target.value })}
-              placeholder="Paste [REFERENCE_ASSETS]..."
-            />
           </div>
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
             <div className="flex items-center justify-between gap-2">
@@ -592,6 +580,18 @@ function Index() {
               {over && <p className="mt-1 text-sm text-destructive">The 5,000-character limit has been exceeded. Shorten the prompt to enable copying.</p>}
               {scene.video && countDialogues(scene.story) > 0 && <p data-testid="dialogue-check" className={`mt-1 text-sm ${missing.length ? "text-destructive" : "text-muted-foreground"}`}>{missing.length ? `সংলাপ যাচাই: ${missing.length}টি লাইন ভিডিও প্রম্পটে হুবহু নেই — ${missing.map((l) => `"${l}"`).join(", ")}` : "সংলাপ যাচাই: সব বাংলা সংলাপ হুবহু আছে ✓"}</p>}
             </div>}
+          </div>
+          <div className="min-w-0">
+            <div className="mb-1 flex items-center justify-between gap-2">
+              <span className="label">REFERENCE ASSETS</span>
+            </div>
+            <textarea
+              aria-label="REFERENCE ASSETS"
+              className="field min-h-20"
+              value={scene.referenceAssets}
+              onChange={(e) => patchScene({ referenceAssets: e.target.value })}
+              placeholder="Paste [REFERENCE_ASSETS]..."
+            />
           </div>
           </div>
           <section className="card-blue lg:col-span-2">
