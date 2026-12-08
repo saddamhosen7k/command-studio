@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ClipboardCopy, Eraser, Trash2 } from "lucide-react";
+import { Copy, Eraser, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { VIDEO_LIMIT } from "@/lib/video-prompt-utils";
 import { insertSceneBlocks, parseSceneBlocks, validateSceneBlocks } from "@/lib/scene-batch";
@@ -494,7 +494,7 @@ function Index() {
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="label">CHATGPT COMMAND ({scene.command.length.toLocaleString("en-US")} characters)</span>
-              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />Copy Command</button>
+              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />Copy Command</button>
             </div>
             <textarea
               aria-label="ChatGPT Command Output"
@@ -536,7 +536,7 @@ function Index() {
                 disabled={!scene.image}
                 onClick={() => copy(scene.image, "Image Prompt")}
               >
-                <><ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />Copy</>
+                <><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />Copy</>
               </button>
             </div>
             <textarea
@@ -559,7 +559,7 @@ function Index() {
                 disabled={!scene.video || over}
                 onClick={() => copy(scene.video, "Video Prompt", over)}
               >
-                <><ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />কপি</>
+                <><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />কপি</>
               </button>
             </div>
             <textarea
