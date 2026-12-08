@@ -154,8 +154,7 @@ function Index() {
       const text = await navigator.clipboard.readText();
       if (!text) { toast.info("Clipboard is empty."); return; }
       setChatGPTResult(text);
-      setChatGPTResultOpen(true);
-      toast.success("ChatGPT Result pasted from clipboard.");
+      toast.success("ChatGPT Result pasted from clipboard. Open the section manually when ready.");
     } catch {
       toast.error("Clipboard access was blocked. Click the result box and press Ctrl+V.");
     }
