@@ -528,7 +528,7 @@ function Index() {
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
             <div className="flex flex-col gap-1">
-              <button type="button" className="flex w-full min-w-0 items-center justify-between gap-2 text-left" onClick={() => setCommandOpen((open) => !open)} aria-expanded={commandOpen} aria-controls="chatgpt-command-content">
+              <button type="button" className="flex w-full min-w-0 items-center justify-between gap-2 text-left" onClick={() => { setChatGPTResultOpen(false); setCommandOpen((open) => !open); }} aria-expanded={commandOpen} aria-controls="chatgpt-command-content">
                 <span className="label">CHATGPT COMMAND</span>
                 <ChevronDown className={commandOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
@@ -543,18 +543,18 @@ function Index() {
           </div>
           <div className="min-w-0 rounded-lg border border-primary/30 bg-primary/5 p-3 space-y-2">
             <div className="flex flex-col gap-1">
-              <button type="button" className="flex w-full min-w-0 items-center justify-between gap-2 text-left" onClick={() => setChatGPTResultOpen((open) => !open)} aria-expanded={chatGPTResultOpen} aria-controls="chatgpt-result-content">
+              <button type="button" className="flex w-full min-w-0 items-center justify-between gap-2 text-left" onClick={() => { setCommandOpen(false); setChatGPTResultOpen((open) => !open); }} aria-expanded={chatGPTResultOpen} aria-controls="chatgpt-result-content">
                 <span className="label">CHATGPT RESULT</span>
                 <ChevronDown className={chatGPTResultOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
-              <div className="flex justify-end">
+              <div className="flex justify-end gap-2">
                 <button className="btn btn-ghost shrink-0 justify-center whitespace-nowrap px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5" onClick={pasteFromClipboard}><span>({chatGPTResult.length.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Paste</button>
+                <button className="btn btn-accent shrink-0" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>APPLY RESULT</button>
               </div>
             </div>
             {chatGPTResultOpen && <div id="chatgpt-result-content" className="space-y-2">
               <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-28 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="Paste complete ChatGPT result..." />
-              <div className="flex flex-wrap justify-end gap-2">
-                <button className="btn btn-accent" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>APPLY RESULT</button>
+              <div className="flex justify-end">
                 <button className="btn btn-ghost" disabled={!chatGPTResult} onClick={() => setChatGPTResult("")}>CLEAR</button>
               </div>
               <p className="hint">শুধু বর্তমান Scene-এর খালি Prompt ঘরগুলো পূরণ হবে। আগের লেখা বদলাবে না।</p>
