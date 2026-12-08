@@ -494,7 +494,7 @@ function Index() {
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="label">CHATGPT COMMAND ({scene.command.length.toLocaleString("en-US")} characters)</span>
-              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />Copy Command</button>
+              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy Command</button>
             </div>
             <textarea
               aria-label="ChatGPT Command Output"
@@ -536,7 +536,7 @@ function Index() {
                 disabled={!scene.image}
                 onClick={() => copy(scene.image, "Image Prompt")}
               >
-                <><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />Copy</>
+                <><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</>
               </button>
             </div>
             <textarea
@@ -559,7 +559,7 @@ function Index() {
                 disabled={!scene.video || over}
                 onClick={() => copy(scene.video, "Video Prompt", over)}
               >
-                <><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />Copy</>
+                <><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</>
               </button>
             </div>
             <textarea
