@@ -95,14 +95,13 @@ export function CharacterReferenceLibrary({ selectedIds, onSelectedIdsChange }: 
       >
         <span className="min-w-0">
           <span className="sec-title block">Character Library</span>
-          <span className="hint block">এই গল্পের Character একবার নির্বাচন করুন · {profiles.length}টি Character</span>
+          <span className="hint block">Select characters for this story · {profiles.length} Characters</span>
         </span>
-        <span className="shrink-0 text-sm font-semibold">{isOpen ? "বন্ধ করুন ▲" : "খুলুন ▼"}</span>
+        <span className="shrink-0 text-sm font-semibold">{isOpen ? "Close ▲" : "Open ▼"}</span>
       </button>
       {isOpen && <>
-      <p className="hint">ChatGPT থেকে Profile Bulk Import করুন অথবা একটি করে Character যোগ করুন। নিচে নির্বাচিত Character-গুলো এই Story-এর সব Scene-এর জন্য উপলভ্য থাকবে।</p>
+      <p className="hint">Import characters from ChatGPT. Selected characters are available in every scene.</p>
       <div className="flex flex-wrap gap-2">
-        <button className="btn btn-primary" type="button" disabled={busy} onClick={() => setDraft(emptyProfile(profiles))}>+ Add Character</button>
         <button className="btn btn-ghost" type="button" onClick={() => document.getElementById("character-bulk-import")?.scrollIntoView({ behavior: "smooth", block: "center" })}>Bulk Import from ChatGPT</button>
       </div>
 
