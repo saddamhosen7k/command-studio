@@ -1,5 +1,6 @@
 "use client";
 
+import { Copy } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
@@ -198,6 +199,7 @@ export function FormCommandCopyButton() {
       onClick={() => void copyCommand()}
       title="ChatGPT setup command কপি করুন"
     >
+      <span className="inline-flex size-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="size-4" /></span>
       <span className="text-[11px] font-medium leading-none">Copy</span>
     </Button>
   );
