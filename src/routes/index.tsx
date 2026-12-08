@@ -149,6 +149,17 @@ function Index() {
   const over = videoLen > VIDEO_LIMIT;
   const missing = scene.video ? missingDialogues(scene.story, scene.video) : [];
 
+  async function pasteStoryFromClipboard() {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (!text) { toast.info("Clipboard is empty."); return; }
+      patchScene({ story: text });
+      toast.success("Story pasted.");
+    } catch {
+      toast.error("Clipboard access was blocked. Tap the story box and use Paste.");
+    }
+  }
+
   async function pasteFromClipboard() {
     try {
       const text = await navigator.clipboard.readText();
@@ -456,14 +467,24 @@ function Index() {
               Remove
             </button>
           </div>
-          <textarea
-            aria-label="দৃশ্যের গল্প"
-            className="field min-h-28"
-            value={scene.story}
-            
-            onChange={(e) => patchScene({ story: e.target.value })}
-            placeholder="Paste story and dialogue..."
-          />
+          <div className="relative">
+            <textarea
+              aria-label="দৃশ্যের গল্প"
+              className={scene.story.trim() ? "field min-h-28" : "field min-h-28 pr-20"}
+              value={scene.story}
+              onChange={(e) => patchScene({ story: e.target.value })}
+              placeholder="Paste story and dialogue..."
+            />
+            {!scene.story.trim() && (
+              <button
+                type="button"
+                className="btn btn-accent absolute right-2 top-2 z-10"
+                onClick={pasteStoryFromClipboard}
+              >
+                Paste
+              </button>
+            )}
+          </div>
           <div className="grid gap-2 sm:grid-cols-2">
             <div>
               <div className="label">DURATION</div>
