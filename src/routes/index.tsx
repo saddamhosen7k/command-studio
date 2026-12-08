@@ -675,12 +675,12 @@ function Index() {
         <div className="min-w-0 xl:col-span-2">
         <section className="card-blue">
           <h2 className="sec-title">SAVE & BACKUP</h2>
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
+          <div className="save-backup-panel flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
             <div className="min-w-0">
               <p className="text-sm font-medium">Auto Save</p>
               <p role="status" className="text-[11px] text-muted-foreground">{loaded ? "✓ Saved locally" : "Loading..."}</p>
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="save-backup-actions flex flex-wrap gap-1.5">
               <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে ব্যবহার করা যাবে" aria-label="Google Sheets Current Scene Save">
                 ☁ Scene
               </button>
