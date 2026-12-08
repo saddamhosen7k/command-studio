@@ -546,11 +546,11 @@ function Index() {
                 <span className="label">CHATGPT RESULT ({chatGPTResult.length.toLocaleString("en-US")})</span>
                 <ChevronDown className={chatGPTResultOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
+              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" onClick={pasteFromClipboard}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>PASTE RESULT</button>
             </div>
             {chatGPTResultOpen && <div id="chatgpt-result-content" className="space-y-2">
               <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-28 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="Paste complete ChatGPT result..." />
               <div className="flex flex-wrap justify-end gap-2">
-                <button className="btn btn-ghost" onClick={pasteFromClipboard}>PASTE RESULT</button>
                 <button className="btn btn-accent" disabled={!chatGPTResult.trim()} onClick={pasteChatGPTResult}>FILL EMPTY FIELDS</button>
                 <button className="btn btn-ghost" disabled={!chatGPTResult} onClick={() => setChatGPTResult("")}>CLEAR</button>
               </div>
