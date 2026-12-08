@@ -528,12 +528,14 @@ function Index() {
           <h2 className="sec-title">3. PROMPTS & OUTPUT</h2>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
-            <div className="flex items-center justify-between gap-2">
-              <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setCommandOpen((open) => !open)} aria-expanded={commandOpen} aria-controls="chatgpt-command-content">
+            <div className="flex flex-col gap-1">
+              <button type="button" className="flex w-full min-w-0 items-center justify-between gap-2 text-left" onClick={() => setCommandOpen((open) => !open)} aria-expanded={commandOpen} aria-controls="chatgpt-command-content">
                 <span className="label">CHATGPT COMMAND</span>
                 <ChevronDown className={commandOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
-              <button className="btn btn-ghost shrink-0 justify-center whitespace-nowrap px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><span>({scene.command.length.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy Command</button>
+              <div className="flex justify-end">
+                <button className="btn btn-ghost shrink-0 justify-center whitespace-nowrap px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><span>({scene.command.length.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy Command</button>
+              </div>
             </div>
             {commandOpen && <div id="chatgpt-command-content" className="mt-2">
               <textarea aria-label="ChatGPT Command Output" className="field min-h-28 font-mono text-xs leading-relaxed" value={scene.command} onChange={(e) => patchScene({ command: e.target.value })} placeholder="Generate command, then copy to ChatGPT." />
