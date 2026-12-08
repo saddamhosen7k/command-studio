@@ -391,7 +391,7 @@ function Index() {
             </div>
           )}
           <div className="mt-3 rounded-lg border border-border bg-background/20 p-2">
-            <div className="label">REFERENCE ASSETS ({scene.referenceAssets.length.toLocaleString("en-US")})</div>
+            <div className="label">REFERENCE ASSETS</div>
             <div
               aria-label="Reference Assets — view only"
               aria-readonly="true"
