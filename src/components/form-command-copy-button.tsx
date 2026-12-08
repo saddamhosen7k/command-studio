@@ -195,17 +195,15 @@ export function FormCommandCopyButton() {
       type="button"
       variant="outline"
       size="sm"
-      className="h-auto min-h-0 w-[108px] shrink-0 flex-col items-stretch gap-1 rounded-lg border-primary/40 bg-card px-2.5 py-1.5 text-left shadow-sm transition-colors hover:border-primary hover:bg-primary/5"
+      className="h-8 min-h-0 shrink-0 flex-row items-center gap-1.5 rounded-lg border-primary/40 bg-card px-2.5 py-1 text-left shadow-sm transition-colors hover:border-primary hover:bg-primary/5"
       onClick={() => void copyCommand()}
       title="Form Fill — ChatGPT setup command কপি করুন"
     >
-      <span className="text-[11px] font-semibold leading-tight tracking-wide text-foreground">FORM FILL</span>
-      <span className="flex items-center justify-end gap-1.5 border-t border-border/70 pt-1">
-        <span className="inline-flex size-6 items-center justify-center rounded-md bg-primary/10 text-primary">
-          <ClipboardCopy className="size-4" />
-        </span>
-        <span className="text-[11px] font-medium leading-none">Copy</span>
+      <span className="text-[11px] font-semibold leading-none tracking-wide text-foreground">FORM FILL</span>
+      <span className="inline-flex size-6 items-center justify-center rounded-md bg-primary/10 text-primary">
+        <ClipboardCopy className="size-4" />
       </span>
+      <span className="text-[11px] font-medium leading-none">Copy</span>
     </Button>
   );
 }
