@@ -490,7 +490,7 @@ function Index() {
           <h2 className="sec-title">3. PROMPTS & OUTPUT</h2>
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="label">CHATGPT COMMAND ({scene.command.length.toLocaleString("bn-BD")} অক্ষর)</span>
+              <span className="label">CHATGPT COMMAND ({scene.command.length.toLocaleString("en-US")} characters)</span>
               <button className="btn btn-ghost btn-sm" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}>Copy Command</button>
             </div>
             <textarea
@@ -533,7 +533,7 @@ function Index() {
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="label">
-                IMAGE PROMPT <span className="text-muted-foreground">({scene.image.length})</span>
+                IMAGE PROMPT <span className="text-muted-foreground">({scene.image.length.toLocaleString("en-US")} characters)</span>
               </span>
               <button
                 className="btn btn-ghost btn-sm"
@@ -555,7 +555,7 @@ function Index() {
               <span className="label">
                 VIDEO + AUDIO PROMPT{" "}
                 <span className={over ? "font-bold text-destructive" : "text-muted-foreground"}>
-                  ({videoLen}/{VIDEO_LIMIT})
+                  ({videoLen.toLocaleString("en-US")}/{VIDEO_LIMIT.toLocaleString("en-US")} characters)
                 </span>
               </span>
               <button
@@ -605,7 +605,7 @@ function Index() {
           )}
           <div className="mt-3">
             <div className="label">
-              ENDING MEMORY ({scene.memory.length}/500)
+              ENDING MEMORY ({scene.memory.length.toLocaleString("en-US")}/500 characters)
             </div>
             <textarea
               aria-label="Current Scene Ending Memory"
