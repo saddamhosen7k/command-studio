@@ -48,8 +48,8 @@ export function ChatGPTPromptButton({
         <MessageSquareText />
       )}
       {building
-        ? "Command তৈরি হচ্ছে..."
-        : "ChatGPT Command তৈরি করুন"}
+        ? "Generating Command..."
+        : "Generate ChatGPT Command"}
     </Button>
   );
 }
