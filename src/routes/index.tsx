@@ -390,6 +390,16 @@ function Index() {
               />
             </div>
           )}
+          <div className="mt-3 rounded-lg border border-border bg-background/20 p-2">
+            <div className="label">REFERENCE ASSETS ({scene.referenceAssets.length.toLocaleString("en-US")})</div>
+            <div
+              aria-label="Reference Assets — view only"
+              aria-readonly="true"
+              className="mt-2 min-h-10 whitespace-pre-wrap break-words rounded-md border border-border/70 bg-background/40 px-3 py-2 text-xs text-muted-foreground select-none"
+            >
+              {scene.referenceAssets || "No reference assets listed yet."}
+            </div>
+          </div>
           <div className="mt-4 grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
             <div className="card-blue min-w-0">
               <button
@@ -587,13 +597,6 @@ function Index() {
               {over && <p className="mt-1 text-sm text-destructive">The 5,000-character limit has been exceeded. Shorten the prompt to enable copying.</p>}
               {scene.video && countDialogues(scene.story) > 0 && <p data-testid="dialogue-check" className={`mt-1 text-sm ${missing.length ? "text-destructive" : "text-muted-foreground"}`}>{missing.length ? `সংলাপ যাচাই: ${missing.length}টি লাইন ভিডিও প্রম্পটে হুবহু নেই — ${missing.map((l) => `"${l}"`).join(", ")}` : "সংলাপ যাচাই: সব বাংলা সংলাপ হুবহু আছে ✓"}</p>}
             </div>}
-          </div>
-          <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
-            <button type="button" className="flex w-full items-center justify-between gap-2 text-left" onClick={() => setReferenceAssetsOpen((open) => !open)} aria-expanded={referenceAssetsOpen} aria-controls="reference-assets-content">
-              <span className="label">REFERENCE ASSETS ({scene.referenceAssets.length.toLocaleString("en-US")})</span>
-              <ChevronDown className={referenceAssetsOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
-            </button>
-            {referenceAssetsOpen && <div id="reference-assets-content" className="mt-2"><textarea aria-label="REFERENCE ASSETS" className="field min-h-16" value={scene.referenceAssets} onChange={(e) => patchScene({ referenceAssets: e.target.value })} placeholder="Character Name — REF-ID\nLocation Name — REF-ID\nProp Name — REF-ID" /></div>}
           </div>
           </div>
           <section className="card-blue lg:col-span-2">
