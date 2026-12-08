@@ -156,13 +156,13 @@
   }
 }
 
-.card-blue, .card-green { @apply space-y-4 rounded-xl border bg-card p-5 shadow-lg; border-left-width: 4px; }
+.card-blue, .card-green { @apply space-y-3 rounded-xl border bg-card p-4 shadow-lg; border-left-width: 4px; }
 .card-blue { border-left-color: var(--primary); }
 .card-green { border-left-color: var(--accent); }
-.sec-title { @apply text-lg font-semibold; }
+.sec-title { @apply text-base font-semibold; }
 .card-blue .sec-title { color: var(--primary); }
 .card-green .sec-title { color: var(--accent); }
-.hint { @apply text-sm text-muted-foreground; }
+.hint { @apply text-xs leading-relaxed text-muted-foreground; }
 .label { @apply mb-2 text-sm font-medium; }
 .field { @apply w-full rounded-lg border border-input bg-background p-3 text-sm leading-relaxed outline-hidden focus:ring-2 focus:ring-ring; }
 .tab, .chip { @apply rounded-md border border-border bg-secondary px-3 py-1.5 text-sm transition-colors hover:border-primary; }
