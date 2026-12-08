@@ -209,3 +209,28 @@
   .tab, .chip { padding: 0.3rem 0.5rem; font-size: 0.68rem; }
   .btn { padding: 0.35rem 0.55rem; font-size: 0.68rem; }
 }
+
+
+/* Tighter layout: desktop dashboard, compact single-column mobile. */
+@layer components {
+  .card-blue, .card-green { @apply space-y-2 rounded-lg p-2.5; }
+  .sec-title { @apply text-sm leading-tight; }
+  .label { @apply mb-0.5 text-[11px] leading-tight; }
+  .field { @apply rounded-md p-2 text-xs leading-snug; }
+  .tab, .chip { @apply px-2 py-0.5 text-[11px] leading-tight; }
+  .btn { @apply px-2.5 py-1 text-[11px] leading-tight; }
+}
+@media (min-width: 1280px) {
+  main > div { gap: 0.6rem !important; }
+  .card-blue, .card-green { padding: 0.65rem !important; }
+  .card-blue, .card-green { gap: 0.45rem !important; }
+  main textarea { min-height: 4.25rem; }
+  main .field { padding: 0.45rem 0.6rem; }
+}
+@media (max-width: 639px) {
+  main { padding: 0.5rem !important; }
+  main > div { gap: 0.5rem !important; }
+  .card-blue, .card-green { padding: 0.6rem !important; gap: 0.4rem !important; }
+  main textarea { min-height: 4rem; }
+  main .field { padding: 0.45rem 0.55rem; }
+}
