@@ -380,7 +380,7 @@ function Index() {
             <h2 className="sec-title">1. MASTER VISUAL LOCK</h2>
             <ChevronDown className={masterLockOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
           </button>
-          <div className="mt-3 grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
+          <div className={masterLockOpen ? "mt-3 grid grid-cols-1 items-start gap-3 lg:grid-cols-2" : "mt-3 grid grid-cols-1 items-start gap-3"}>
             {masterLockOpen && (
               <div id="master-visual-lock-content" className="min-w-0">
                 <div className="label">MASTER VISUAL LOCK DETAILS</div>
