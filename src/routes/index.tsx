@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Eraser, Trash2 } from "lucide-react";
+import { ClipboardCopy, Eraser, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { VIDEO_LIMIT } from "@/lib/video-prompt-utils";
 import { insertSceneBlocks, parseSceneBlocks, validateSceneBlocks } from "@/lib/scene-batch";
@@ -494,7 +494,7 @@ function Index() {
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="label">CHATGPT COMMAND ({scene.command.length.toLocaleString("en-US")} characters)</span>
-              <button className="btn btn-ghost btn-sm" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}>Copy Command</button>
+              <button className="btn btn-ghost px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />Copy Command</button>
             </div>
             <textarea
               aria-label="ChatGPT Command Output"
@@ -518,11 +518,11 @@ function Index() {
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="label">REFERENCE ASSETS</span>
               <button
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                 disabled={!scene.referenceAssets}
-                onClick={() => copy(scene.referenceAssets, "REFERENCE ASSETS")}
+                onClick={() => copy(scene.referenceAssets, "Reference Assets")}
               >
-                কপি
+                <><ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />Copy</>
               </button>
             </div>
             <textarea
@@ -539,9 +539,9 @@ function Index() {
                 IMAGE PROMPT <span className="text-muted-foreground">({scene.image.length.toLocaleString("en-US")} characters)</span>
               </span>
               <button
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                 disabled={!scene.image}
-                onClick={() => copy(scene.image, "IMAGE PROMPT")}
+                onClick={() => copy(scene.image, "Image Prompt")}
               >
                 কপি
               </button>
@@ -562,9 +562,9 @@ function Index() {
                 </span>
               </span>
               <button
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
                 disabled={!scene.video || over}
-                onClick={() => copy(scene.video, "ভিডিও প্রম্পট", over)}
+                onClick={() => copy(scene.video, "Video Prompt", over)}
               >
                 কপি
               </button>
