@@ -639,20 +639,22 @@ function Index() {
         <div className="xl:col-span-2">
         <section className="card-blue">
           <h2 className="sec-title">৪. Save & Backup</h2>
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
             <div className="min-w-0">
-              <p className="font-medium">Project: Command Studio</p>
-              <p role="status" className="text-xs text-muted-foreground">{loaded ? "Auto Saved · এই Browser-এ সংরক্ষিত" : "লোড হচ্ছে..."}</p>
+              <p className="text-sm font-medium">Command Studio</p>
+              <p role="status" className="text-[11px] text-muted-foreground">{loaded ? "✓ Auto Saved · এই Browser" : "লোড হচ্ছে..."}</p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <button className="btn btn-accent" onClick={downloadBackup}>
-                JSON Backup ডাউনলোড
+            <div className="flex flex-wrap gap-1.5">
+              <button className="btn btn-accent px-3 py-1.5 text-xs" title="JSON Backup ডাউনলোড" aria-label="JSON Backup ডাউনলোড" onClick={downloadBackup}>
+                ⬇ Backup
               </button>
               <button
-                className="btn btn-ghost"
+                className="btn btn-ghost px-3 py-1.5 text-xs"
+                title="JSON Restore"
+                aria-label="JSON Restore"
                 onClick={() => restoreInput.current?.click()}
               >
-                JSON Restore
+                ⬆ Restore
               </button>
             </div>
           </div>
