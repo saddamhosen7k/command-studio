@@ -645,6 +645,15 @@ function Index() {
               <p role="status" className="text-[11px] text-muted-foreground">{loaded ? "✓ Auto Saved · এই Browser" : "লোড হচ্ছে..."}</p>
             </div>
             <div className="flex flex-wrap gap-1.5">
+              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে ব্যবহার করা যাবে" aria-label="Google Sheets Current Scene Save">
+                ☁ Scene
+              </button>
+              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে সব Scene সেভ হবে" aria-label="Google Sheets Save All Scenes">
+                ☁ All
+              </button>
+              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে Restore করা যাবে" aria-label="Google Sheets Restore">
+                ☁ Load
+              </button>
               <button className="btn btn-accent px-3 py-1.5 text-xs" title="JSON Backup ডাউনলোড" aria-label="JSON Backup ডাউনলোড" onClick={downloadBackup}>
                 ⬇ Backup
               </button>
