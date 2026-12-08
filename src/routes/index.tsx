@@ -424,54 +424,8 @@ function Index() {
           </div>
         </section>
 
-        <div className="mt-3 min-w-0">
-        <section className="card-blue">
-          <h2 className="sec-title">2. SAVE & BACKUP</h2>
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
-            <div className="min-w-0">
-              <p className="text-sm font-medium">Auto Save</p>
-              <p role="status" className="text-[11px] text-muted-foreground">{loaded ? "✓ Saved locally" : "Loading..."}</p>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে ব্যবহার করা যাবে" aria-label="Google Sheets Current Scene Save">
-                ☁ Scene
-              </button>
-              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে সব Scene সেভ হবে" aria-label="Google Sheets Save All Scenes">
-                ☁ All
-              </button>
-              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে Restore করা যাবে" aria-label="Google Sheets Restore">
-                ☁ Load
-              </button>
-              <button className="btn btn-accent px-3 py-1.5 text-xs" title="JSON Backup ডাউনলোড" aria-label="JSON Backup ডাউনলোড" onClick={downloadBackup}>
-                ⬇ Backup
-              </button>
-              <button
-                className="btn btn-ghost px-3 py-1.5 text-xs"
-                title="JSON Restore"
-                aria-label="JSON Restore"
-                onClick={() => restoreInput.current?.click()}
-              >
-                ⬆ Restore
-              </button>
-            </div>
-          </div>
-          <input
-            ref={restoreInput}
-            type="file"
-            accept="application/json,.json"
-            aria-label="JSON Backup ফাইল"
-            className="hidden"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              e.target.value = "";
-              if (f) void restoreBackup(f);
-            }}
-          />
-        </section>
-        </div>
-
         <section className="card-green min-w-0 xl:col-span-1">
-          <h2 className="sec-title">3. SCENE STORY</h2>
+          <h2 className="sec-title">2. SCENE STORY</h2>
           <div className="flex flex-wrap gap-2" role="tablist">
             {s.scenes.map((_, i) => (
               <button
@@ -571,15 +525,15 @@ function Index() {
         </div>
         <div className="contents">
         <section className="card-green min-w-0 xl:col-span-2 2xl:col-span-1">
-          <h2 className="sec-title">4. PROMPTS & OUTPUT</h2>
+          <h2 className="sec-title">3. PROMPTS & OUTPUT</h2>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
             <div className="flex items-center justify-between gap-2">
               <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setCommandOpen((open) => !open)} aria-expanded={commandOpen} aria-controls="chatgpt-command-content">
-                <span className="label">CHATGPT COMMAND ({scene.command.length.toLocaleString("en-US")})</span>
+                <span className="label">CHATGPT COMMAND</span>
                 <ChevronDown className={commandOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
-              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy Command</button>
+              <button className="btn btn-ghost shrink-0 justify-center whitespace-nowrap px-2.5 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.command} onClick={() => copy(scene.command, "ChatGPT Command")}><span>({scene.command.length.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy Command</button>
             </div>
             {commandOpen && <div id="chatgpt-command-content" className="mt-2">
               <textarea aria-label="ChatGPT Command Output" className="field min-h-28 font-mono text-xs leading-relaxed" value={scene.command} onChange={(e) => patchScene({ command: e.target.value })} placeholder="Generate command, then copy to ChatGPT." />
@@ -589,10 +543,10 @@ function Index() {
           <div className="min-w-0 rounded-lg border border-primary/30 bg-primary/5 p-3 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setChatGPTResultOpen((open) => !open)} aria-expanded={chatGPTResultOpen} aria-controls="chatgpt-result-content">
-                <span className="label">CHATGPT RESULT ({chatGPTResult.length.toLocaleString("en-US")})</span>
+                <span className="label">CHATGPT RESULT</span>
                 <ChevronDown className={chatGPTResultOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
-              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" onClick={pasteFromClipboard}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Paste</button>
+              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" onClick={pasteFromClipboard}><span>({chatGPTResult.length.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Paste</button>
             </div>
             {chatGPTResultOpen && <div id="chatgpt-result-content" className="space-y-2">
               <textarea id="chatgpt-full-result" aria-label="সম্পূর্ণ ChatGPT Result Paste" className="field min-h-28 font-mono text-xs leading-relaxed" value={chatGPTResult} onChange={(e) => setChatGPTResult(e.target.value)} placeholder="Paste complete ChatGPT result..." />
@@ -606,17 +560,17 @@ function Index() {
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
             <div className="flex items-center justify-between gap-2">
               <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setImagePromptOpen((open) => !open)} aria-expanded={imagePromptOpen} aria-controls="image-prompt-content">
-                <span className="label">IMAGE PROMPT ({scene.image.length.toLocaleString("en-US")})</span>
+                <span className="label">IMAGE PROMPT</span>
                 <ChevronDown className={imagePromptOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
-              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.image} onClick={() => copy(scene.image, "Image Prompt")}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
+              <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.image} onClick={() => copy(scene.image, "Image Prompt")}><span>({scene.image.length.toLocaleString("en-US")})</span><span>({videoLen.toLocaleString("en-US")})</span><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
             </div>
             {imagePromptOpen && <div id="image-prompt-content" className="mt-2"><textarea aria-label="IMAGE PROMPT" className="field min-h-24" value={scene.image} onChange={(e) => patchScene({ image: e.target.value })} /></div>}
           </div>
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
             <div className="flex items-center justify-between gap-2">
               <button type="button" className="flex min-w-0 flex-1 items-center justify-between gap-2 text-left" onClick={() => setVideoPromptOpen((open) => !open)} aria-expanded={videoPromptOpen} aria-controls="video-prompt-content">
-                <span className={over ? "label font-bold text-destructive" : "label"}>VIDEO + AUDIO PROMPT ({videoLen.toLocaleString("en-US")})</span>
+                <span className={over ? "label font-bold text-destructive" : "label"}>VIDEO + AUDIO PROMPT</span>
                 <ChevronDown className={videoPromptOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
               </button>
               <button className="btn btn-ghost w-32 shrink-0 justify-center whitespace-nowrap px-3 py-1.5 text-xs inline-flex items-center gap-1.5" disabled={!scene.video || over} onClick={() => copy(scene.video, "Video Prompt", over)}><span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Copy className="h-4 w-4 stroke-[2.2]" aria-hidden="true" /></span>Copy</button>
@@ -643,7 +597,7 @@ function Index() {
             aria-expanded={sceneMemoryOpen}
             aria-controls="scene-memory-content"
           >
-            <h2 className="sec-title">5. SCENE MEMORY</h2>
+            <h2 className="sec-title">4. SCENE MEMORY</h2>
             <ChevronDown className={sceneMemoryOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
           </button>
           {sceneMemoryOpen && (
@@ -685,6 +639,52 @@ function Index() {
           </div>
         </section>
 
+        </div>
+
+        <div className="min-w-0 xl:col-span-2 2xl:col-span-3">
+        <section className="card-blue">
+          <h2 className="sec-title">5. SAVE & BACKUP</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
+            <div className="min-w-0">
+              <p className="text-sm font-medium">Auto Save</p>
+              <p role="status" className="text-[11px] text-muted-foreground">{loaded ? "✓ Saved locally" : "Loading..."}</p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে ব্যবহার করা যাবে" aria-label="Google Sheets Current Scene Save">
+                ☁ Scene
+              </button>
+              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে সব Scene সেভ হবে" aria-label="Google Sheets Save All Scenes">
+                ☁ All
+              </button>
+              <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে Restore করা যাবে" aria-label="Google Sheets Restore">
+                ☁ Load
+              </button>
+              <button className="btn btn-accent px-3 py-1.5 text-xs" title="JSON Backup ডাউনলোড" aria-label="JSON Backup ডাউনলোড" onClick={downloadBackup}>
+                ⬇ Backup
+              </button>
+              <button
+                className="btn btn-ghost px-3 py-1.5 text-xs"
+                title="JSON Restore"
+                aria-label="JSON Restore"
+                onClick={() => restoreInput.current?.click()}
+              >
+                ⬆ Restore
+              </button>
+            </div>
+          </div>
+          <input
+            ref={restoreInput}
+            type="file"
+            accept="application/json,.json"
+            aria-label="JSON Backup ফাইল"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (f) void restoreBackup(f);
+            }}
+          />
+        </section>
         </div>
       </div>
     </main>
