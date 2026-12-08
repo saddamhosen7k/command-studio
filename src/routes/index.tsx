@@ -623,7 +623,7 @@ function Index() {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              className="btn btn-ghost btn-sm inline-flex items-center gap-1.5 px-2.5"
+              className="btn btn-ghost px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
               title="Clear image and video prompts"
               aria-label="Clear output"
               onClick={() => patchScene({ image: "", video: "" })}
@@ -633,7 +633,7 @@ function Index() {
             </button>
             <button
               type="button"
-              className="btn btn-danger btn-sm inline-flex items-center gap-1.5 px-2.5"
+              className="btn btn-danger px-3 py-1.5 text-xs inline-flex items-center gap-1.5"
               title="Clear all scenes and master locks"
               aria-label="Clear all"
               onClick={clearAll}
@@ -650,8 +650,8 @@ function Index() {
           <h2 className="sec-title">4. SAVE & BACKUP</h2>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/40 p-2">
             <div className="min-w-0">
-              <p className="text-sm font-medium">Command Studio</p>
-              <p role="status" className="text-[11px] text-muted-foreground">{loaded ? "✓ Auto Save" : "লোড হচ্ছে..."}</p>
+              <p className="text-sm font-medium">Auto Save</p>
+              <p role="status" className="text-[11px] text-muted-foreground">{loaded ? "✓ Saved locally" : "Loading..."}</p>
             </div>
             <div className="flex flex-wrap gap-1.5">
               <button className="btn btn-ghost px-3 py-1.5 text-xs" disabled title="Google Sheets সংযোগ চালু হলে ব্যবহার করা যাবে" aria-label="Google Sheets Current Scene Save">
