@@ -203,7 +203,12 @@ export async function exportCharacterLibrary(): Promise<CharacterLibraryBackup> 
 /** Restore the complete character library atomically, replacing the existing local library. */
 export async function restoreCharacterLibrary(backup: CharacterLibraryBackup): Promise<void> {
   const seenRefIds = new Set<string>();
+  const seenProfileIds = new Set<string>();
   for (const profile of backup.profiles) {
+    if (!profile.id.trim() || seenProfileIds.has(profile.id)) {
+      throw new Error(`Character Library Backup-এ Duplicate বা খালি Internal Character ID পাওয়া গেছে: ${profile.id || "(খালি)"}।`);
+    }
+    seenProfileIds.add(profile.id);
     const normalized = normalizeCharacterRefId(profile.refId);
     if (!normalized || seenRefIds.has(normalized)) {
       throw new Error(`Character Library Backup-এ REF-ID ${normalized || "(খালি)"} একাধিকবার আছে বা খালি। প্রতিটি Character-এর REF-ID আলাদা করুন।`);
@@ -214,7 +219,10 @@ export async function restoreCharacterLibrary(backup: CharacterLibraryBackup): P
   if (backup.profiles.length > 100 || backup.images.length > 500) {
     throw new Error("Backup-এ চরিত্র বা ছবির সংখ্যা অনুমোদিত সীমার বেশি।");
   }
+  const seenImageIds = new Set<string>();
   const decoded = backup.images.map((image) => {
+    if (!image.id.trim() || seenImageIds.has(image.id)) throw new Error("Backup-এ Duplicate বা খালি Reference Image ID পাওয়া গেছে।");
+    seenImageIds.add(image.id);
     if (!profileIds.has(image.profileId)) throw new Error("Backup-এর একটি ছবি অজানা চরিত্রের সঙ্গে যুক্ত।");
     if (image.data.length > 20_000_000 || !/^[A-Za-z0-9+/]*={0,2}$/.test(image.data)) {
       throw new Error("একটি Reference ছবির Backup ডেটা সঠিক নয় বা খুব বড়।");
