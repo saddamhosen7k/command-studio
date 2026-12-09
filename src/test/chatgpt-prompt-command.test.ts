@@ -167,6 +167,34 @@ describe("ChatGPT prompt command", () => {
     expect(command).toContain("Never assume Bengali or any accent");
   });
 
+
+  it("enforces permanent identity, outfit, character presence, object, blocking and dialogue-target continuity", () => {
+    const command = buildChatGPTCommand({
+      scenes: [{ story: 'Tuki says to Mulai: "এক মিনিট! মুলাই, তুমি খাইছো?" Tuki walks to Mulai. A burger stays on the table.' }],
+      activeIndex: 0,
+      masterLock: "Stable visual style.",
+      voiceLock: "",
+      duration: 12,
+      ratio: "16:9",
+      selectedCharacterIds: ["tuki", "mulai"],
+      characters: [
+        { id: "tuki", refId: "REF-CHAR-001", name: "Tuki", outfitLock: "Yellow cotton shirt, blue embroidered sleeves, two gold bangles.", hair: "Short black hair." },
+        { id: "mulai", refId: "REF-CHAR-004", name: "Mulai", outfitLock: "Green vest." },
+      ],
+    });
+
+    expect(command).toContain("PERMANENT CHARACTER, OBJECT, SPATIAL AND DIALOGUE CONTINUITY CONTRACT");
+    expect(command).toContain("One REF-ID = exactly one character instance");
+    expect(command).toContain("canonical immutable outfit specification");
+    expect(command).toContain("unique scene-local label");
+    expect(command).toContain("start position → path/waypoint → final stop position");
+    expect(command).toContain("Before the first spoken word");
+    expect(command).toContain("speaker → named/intended addressee");
+    expect(command).toContain("Previous Scene Ending Memory is the authoritative starting state");
+    expect(command).toContain("deterministic frame-level control");
+    expect(command).toContain("HARD MAXIMUM: 5,000 characters total");
+  });
+
   it("rejects an empty current scene", () => {
     expect(() => buildChatGPTCommand({
       scenes: [{ story: "   " }],
