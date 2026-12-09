@@ -98,7 +98,7 @@ export function CharacterReferenceLibrary({ selectedIds, onSelectedIdsChange }: 
           <span className="sec-title block">Character Library</span>
           {isOpen && <span className="hint block">Select characters for this story · {profiles.length} Characters</span>}
         </span>
-        <ChevronDown className={isOpen ? "h-5 w-5 shrink-0 stroke-[3] rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 stroke-[3] transition-transform duration-200"} aria-hidden="true" />
+        <ChevronDown className={isOpen ? "h-5 w-5 shrink-0 rotate-180 transition-transform duration-200" : "h-5 w-5 shrink-0 transition-transform duration-200"} aria-hidden="true" />
       </button>
       {isOpen && <>
       {draft && <div className="rounded-lg border border-primary/30 bg-background/40 p-3 space-y-3">
