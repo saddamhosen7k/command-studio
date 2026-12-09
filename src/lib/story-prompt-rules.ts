@@ -73,24 +73,25 @@ IMAGE PROMPT QUALITY — NO CHARACTER LIMIT
 - Start with the applicable Master Visual Lock reminder using only supplied facts. Never add unsupported character details.
 - Avoid irrelevant objects, extra characters, text, logos, watermarks, subtitles or UI unless requested.
 
-VIDEO + AUDIO PROMPT QUALITY
-- Produce a standalone video prompt with integrated audio instructions.
-- PIXVERSE ABSOLUTE HARD CAP: VIDEO_AUDIO_PROMPT must contain no more than 5,000 characters total. 5,001 or more is forbidden and is NOT acceptable. This is a strict platform acceptance limit, not a suggestion.
-- Count the COMPLETE text inside the [VIDEO_AUDIO_PROMPT] block only, including every letter, digit, punctuation mark, space, tab and line break. Count after the final wording and formatting are complete. Do not exclude headings or blank lines that are inside the prompt block. Do not count the [VIDEO_AUDIO_PROMPT] tag itself or any other output block.
-- Preferred safe target is 4,200–4,300 characters, leaving a buffer for counting differences. Never aim at exactly 5,000.
-- Perform a final character-count verification after all edits. If the count is 5,001 or higher, rewrite and recount repeatedly until the final complete block is at or below 5,000. Never return an over-limit video prompt.
-- Never truncate, paraphrase, translate or omit supplied dialogue to meet the limit. Preserve dialogue verbatim. Instead compress redundant camera wording, repeated locks, duplicated adjectives, and unnecessary explanations while retaining every essential action, voice instruction, lip-sync direction, sound cue and continuity fact.
-- If verbatim dialogue alone plus the minimum essential directions cannot fit under 5,000 characters, do not output an invalid over-limit prompt; clearly flag that the source dialogue must be shortened by the user before a compliant PixVerse prompt can be produced.
-- State the exact requested duration and aspect ratio.
-- Include only current-scene relevant character locks, physical actions, environment, continuity, camera direction, timed beats, dialogue, applicable speaker voice locks, lip-sync and sound design.
-- Build a clear physically possible action timeline that fits the exact duration. Preserve screen direction, spatial relationships and continuity. Do not introduce future events.
-- Keep camera movement motivated and consistent with the chosen style. Respect the world's physical laws and anatomy.
-- Preserve all exact dialogue verbatim and attribute to the correct speaker. Allow enough time for complete natural delivery; no clipped first or last words.
-- Integrate appropriate ambience and sound effects. Music only when appropriate/requested and never masking dialogue. No unrequested narrator, voice-over, filler, ad-libs or crowd speech.
-- ABSOLUTE NO ON-SCREEN TEXT: every frame must contain ZERO visible writing of any language. Never generate Bengali/English/other-language text, subtitles, captions, translated dialogue, titles, headings, labels, logos, watermarks, signs, banners, UI or readable writing on any object or background (including walls, doors, windows, clothes, phones, screens, posters, menus, papers and packaging). Do not visualize spoken dialogue as text. Keep writing-bearing surfaces blank or make their writing fully unreadable without pseudo-letters. Spoken dialogue is audio only, with accurate speaker-only lip-sync. This is mandatory even when dialogue is Bengali or another non-English language.
-- The final line of every VIDEO_AUDIO_PROMPT MUST be exactly: ABSOLUTE ZERO ON-SCREEN TEXT — NO SUBTITLES, NO CAPTIONS, NO BENGALI WRITING, NO ENGLISH WRITING, NO LETTERS, NO LOGOS, NO WATERMARKS. SPOKEN DIALOGUE ONLY.
-- End with concise relevant negative constraints: identity/design drift, unwanted style change, extra characters, wrong anatomy, inconsistent props/wardrobe, impossible motion, mismatched lip-sync, clipped dialogue, flicker/jitter or unwanted cuts.
-
+VIDEO + AUDIO PROMPT QUALITY — STRICT COMPACT MODE
+- Write one standalone video-generation prompt with integrated audio instructions.
+- HARD CAP: the complete content inside [VIDEO_AUDIO_PROMPT] must be 5,000 characters or fewer, counting spaces, punctuation and line breaks. Exclude only the block label.
+- TARGET: 4,200–4,400 characters. Leave a safety buffer; never aim at 4,999 or exactly 5,000.
+- Use compact production language, not long explanations. Prefer short labeled lines, concise bullets and semicolons. Avoid blank lines, repeated introductions, repeated character descriptions, duplicate negative lists and decorative separators.
+- State each global rule ONCE. Put the no-on-screen-text rule in one concise instruction and retain the exact required final line. Do not repeat the same rule in the opening, middle and ending.
+- Character locks: identify each relevant character once using exact name/REF-ID and only the defining traits needed to prevent visual drift. Do not restate the same outfit, anatomy, accessories or proportions in multiple sections.
+- Location, lighting, props and continuity: describe each once. Do not repeat details already covered by the master/character lock.
+- Timeline: use compact time ranges with one clear action per beat. Include only actions, reactions and transitions that occur in this scene.
+- Dialogue is sacred: preserve every supplied line verbatim, in the original language, with exact speaker attribution. Never shorten, translate, paraphrase or omit dialogue to meet the limit.
+- Voice: give concise identity/delivery notes only for actual speakers. Keep speaker-only lip-sync; silent characters do not speak.
+- Audio: combine ambience, music and sound effects in a short, practical instruction. Keep dialogue clear; no unrequested narrator, voice-over, singing, filler, ad-libs or crowd speech.
+- Camera: use only the necessary framing, movement, screen direction and continuity instructions. Avoid repeating generic quality adjectives.
+- Negative constraints: use one concise consolidated line for identity drift, extra characters/limbs, wrong anatomy/props, impossible movement, lip-sync errors, clipped dialogue, flicker/jitter and unwanted cuts.
+- Whitespace optimization: remove unnecessary blank lines and collapse repeated spaces/tabs, but NEVER remove the normal spaces between words or damage dialogue/punctuation. Compact formatting must remain readable.
+- After drafting, count the complete final block. If over 5,000, rewrite by removing repeated explanations and nonessential adjectives/instructions, then recount. Repeat until compliant; do not merely claim it is compliant.
+- Preserve all essential story beats, exact dialogue, speaker identity, requested duration/aspect ratio, character identity, location, props, lighting, camera continuity, audio cues and final scene state.
+- If exact dialogue plus minimum essential directions cannot fit, do not output an over-limit prompt; tell the user the source dialogue must be shortened.
+- Final line MUST be exactly: ABSOLUTE ZERO ON-SCREEN TEXT — NO SUBTITLES, NO CAPTIONS, NO BENGALI WRITING, NO ENGLISH WRITING, NO LETTERS, NO LOGOS, NO WATERMARKS. SPOKEN DIALOGUE ONLY.
 CONTINUITY
 - Master Visual Lock is the recurring identity/world/style bible.
 - Previous Scene Memory is the primary source for the immediate prior final state.
