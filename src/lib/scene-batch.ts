@@ -90,7 +90,7 @@ export function insertSceneBlocks<T extends SceneWithCharacterIds>(
     memory: "",
     status: "pending",
     ...(current?.characterIds ? { characterIds: current.characterIds } : {}),
-  }) as T);
+  }) as unknown as T);
   return [
     ...scenes.slice(0, active),
     ...inserted,
