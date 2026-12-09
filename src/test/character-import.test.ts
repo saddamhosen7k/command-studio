@@ -73,6 +73,23 @@ describe("character bulk import", () => {
     });
   });
 
+  it("rejects every block that reuses a REF-ID within the same import", () => {
+    const result = parseCharacterProfiles([
+      "REF-ID: REF-CHAR-001",
+      "Character Name: First",
+      "=== CHARACTER ===",
+      "REF-ID: ref-char-001",
+      "Character Name: Second",
+      "=== CHARACTER ===",
+      "REF-ID: REF-CHAR-002",
+      "Character Name: Third",
+    ].join("\n"));
+
+    expect(result.profiles.map((profile) => profile.name)).toEqual(["Third"]);
+    expect(result.rejected).toHaveLength(1);
+    expect(result.rejected[0]).toContain("REF-CHAR-001");
+  });
+
   it("rejects profiles without a valid REF-ID", () => {
     const result = parseCharacterProfiles("Character Name: No Ref\nRole: Test");
     expect(result.profiles).toEqual([]);
