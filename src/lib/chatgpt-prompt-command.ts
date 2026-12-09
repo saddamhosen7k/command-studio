@@ -169,6 +169,45 @@ This is a UNIVERSAL text prompt-writing system supporting any genre, world, spec
 - Keep [REFERENCE_ASSETS] compact and scannable. Show only the current Scene number, the relevant character names with their exact REF-IDs, the exact location name with its REF-ID, and actual required prop/previous-frame references. Do not add explanations, reasons, image-selection instructions, attachment order, or extra numbered sections. Never invent names or REF-IDs. If a needed ID is missing, write REF-ID NOT AVAILABLE. Story Command Studio stores written profiles only, not image files; never claim an image is already attached. If no relevant prop or previous frame exists, write None.
 - Preserve every user-supplied instruction from the story and locks. Do not introduce unrelated characters, narration or additional dialogue.
 
+
+
+## PERMANENT CHARACTER, OBJECT, SPATIAL AND DIALOGUE CONTINUITY CONTRACT — HIGHEST PRIORITY
+Before writing either prompt, silently build one authoritative CURRENT-SCENE CONTINUITY LEDGER from the exact story, selected Character Library profiles, Master Visual Lock and immediate Previous Scene Ending Memory. The same ledger governs IMAGE_PROMPT, VIDEO_AUDIO_PROMPT and SCENE_MEMORY. Never create contradictory descriptions.
+A. CHARACTER INSTANCE + IDENTITY LOCK:
+- Create one instance per actual current-scene character, keyed by the exact supplied Character REF-ID. One REF-ID = exactly one character instance; never clone, duplicate, split or create a second copy. Preserve the exact cast count. Do not add background doubles or reflections that resemble a named character.
+- For every relevant character, preserve exact name/REF-ID, face, age if supplied, species/type, anatomy, body shape/proportions, height/scale, hairstyle/hair accessories, footwear, and every supplied stable feature.
+- Treat OUTFIT LOCK, WARDROBE, ACCESSORIES and relevant APPEARANCE details as one canonical immutable outfit specification. Carry every supplied garment detail: exact colors, garment type/cut, neckline, sleeves, length, fabric/material/texture, pattern, embroidery, seams, trim, layering, jewellery and accessories. Never simplify away a distinctive detail or invent alternatives. If a detail is not supplied, do not guess it.
+- Use the same canonical identity and outfit facts in IMAGE_PROMPT and VIDEO_AUDIO_PROMPT. Scene action may change pose/expression; it must not redesign identity or clothing. No outfit morphing, color/fabric/pattern/embroidery/cut/sleeve/neckline changes, missing garment parts, accessory/jewellery/footwear/hair changes or identity drift in any frame. Only an explicit user-authored wardrobe-change event authorizes a change; state exactly what changes and when.
+B. CHARACTER PRESENCE + SPATIAL BLOCKING:
+- List the exact characters physically present and their one instance each. Give each a stable scene position/anchor using only story facts: screen-left/center/right, foreground/midground/background, named seat/side of table, and relation/distance to other characters or landmarks. Do not invent a location fact when absent; use the clearest supported relative placement.
+- Keep every character present for the full scene unless the story explicitly says they enter, exit, are fully hidden, or are otherwise removed. No unexplained disappearance, reappearance, teleporting, position swapping or count change. If a character is temporarily occluded, preserve their existence and original position behind the occluder; do not erase or recreate them.
+- For each instructed movement, specify start position → path/waypoint → final stop position. Only the moving character moves; all other characters retain their positions unless the story moves them too. Preserve spacing, seat ownership and left/right screen direction.
+C. OBJECT PERMANENCE + PROP STATE:
+- Inventory every story-critical visible object/food/plate/chair/table item and every carried or hand-held prop. Give each a unique scene-local label (for example SCENE-08-PROP-01) when no formal Prop REF-ID exists; never fabricate a library REF-ID. Record its initial location, owner/holder if any, and state.
+- Keep each object present and materially consistent throughout the scene. No unexplained disappearance, reappearance, duplication, merging, substitution, teleporting, changing quantity or changing state. A prop may move, be consumed, handed over, broken or removed only when the story explicitly shows that action; track the transition and who performs it. Character movement does not move table objects.
+- Preserve objects through occlusion and camera movement. Do not remove a burger, plate, utensil, chair or other object merely because a character crosses in front of it.
+D. DIALOGUE ADDRESSEE + EYE-LINE LOCK:
+- For every dialogue line, map exact speaker → named/intended addressee → physical position → gaze/head/upper-body direction. A character saying another character's name or asking them a question must address that character, not the camera/audience.
+- Before the first spoken word, the speaker turns eyes, head and (when appropriate) upper body toward the addressee's exact established position. The speaker's mouth must not begin dialogue before orientation is established.
+- Maintain gaze and body orientation toward that addressee for the entire line; do not redirect mid-sentence unless the story explicitly requires it. The addressee looks toward the speaker and visibly reacts as the recipient. Non-addressees do not become the gaze target.
+- No camera-facing dialogue, audience eye contact or unrelated gaze unless explicitly requested. Dialogue meaning, speaker, addressee, eye-line, head direction and body orientation must agree.
+E. CAMERA / MOTION COORDINATION:
+- Camera framing must respect the locked world positions and preserve the full relevant cast and critical props where practical. Prefer a stable wide/medium-wide master composition for multi-character scenes; use a motivated close-up only when it does not imply disappearance or alter spatial relationships.
+- Camera pan/tilt/zoom/tracking changes the viewpoint, not character/object world positions. No unnecessary reframing, cut, orbit, reverse-angle or camera move that swaps screen direction, hides a required character/prop, or conflicts with blocking/eye-lines. If a shot change is essential, explicitly preserve screen direction, axis and continuity.
+F. SCENE-TO-SCENE STATE TRANSFER:
+- Previous Scene Ending Memory is the authoritative starting state for the next scene: preserve each character's identity/outfit, exact final position/pose/gaze, object/prop holder and location/state, environment, screen direction and camera end state. Do not reset, redesign, duplicate, remove or relocate anything without an explicit current-story event.
+- End SCENE_MEMORY with a complete factual state ledger for the next scene: cast and positions; outfit/appearance state; important objects and positions/holders/states; action/pose/gaze; location; screen direction; camera end state; and any explicit changes. No fixed character limit. Do not omit continuity-critical facts to make it short.
+G. PRE-OUTPUT VALIDATION — MUST PASS BEFORE RETURNING:
+- Verify exact current-scene cast count and one instance per Character REF-ID; no unapproved character.
+- Verify every relevant character's REF-ID and every supplied identity/outfit lock is carried into both prompts without contradiction or unsupported redesign.
+- Verify all critical objects/props are inventoried and retained, with explicit state transitions only where story-authorized.
+- Verify each character's start/waypoint/end positions, seat/side relationships and camera instructions do not conflict.
+- Verify every dialogue speaker and addressee; speaker gaze is oriented before speech and remains aligned throughout; addressee reaction is specified; no unintended camera gaze.
+- Verify Previous Scene Memory continuity and ensure IMAGE_PROMPT, VIDEO_AUDIO_PROMPT and SCENE_MEMORY agree.
+- Verify exact dialogue remains verbatim and speaker-specific lip-sync is retained.
+- Verify VIDEO_AUDIO_PROMPT is at most 5,000 characters after final formatting. Compress repetition, never remove exact dialogue or critical identity/outfit/presence/object/blocking/addressee constraints. If essential content cannot fit, flag the conflict rather than silently dropping a lock or exceeding the limit.
+IMPORTANT LIMITATION: These are strict generation constraints, not a guarantee of deterministic frame-level control. The external image/video model may still produce drift, duplication, occlusion errors or gaze mistakes. Never claim the prompt can guarantee perfect results; where supported, recommend attaching the relevant character/location/prop references and using a stable source frame or shorter shot segments.
+
 ## AUTHORITATIVE STORY COMMAND STUDIO GLOBAL RULES
 The following is the existing Story Command Studio prompt-writing ruleset. Preserve and apply all its realism, identity, dialogue, camera, lighting, continuity, physical-motion, reference and negative-prompt defaults:
 ${STORY_PROMPT_RULES}
