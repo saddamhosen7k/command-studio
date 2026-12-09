@@ -41,6 +41,7 @@ export function CharacterReferenceLibrary({ selectedIds, onSelectedIdsChange }: 
   const [profiles, setProfiles] = useState<DraftProfile[]>([]);
   const [draft, setDraft] = useState<DraftProfile | null>(null);
   const [importText, setImportText] = useState("");
+  const [importReport, setImportReport] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   async function refresh() { setProfiles(await listCharacters() as DraftProfile[]); }
@@ -67,7 +68,11 @@ export function CharacterReferenceLibrary({ selectedIds, onSelectedIdsChange }: 
 
   async function importProfiles() {
     const parsed = parseCharacterProfiles(importText);
-    if (!parsed.profiles.length) { toast.error(parsed.rejected[0] ?? "No Character Profiles found."); return; }
+    setImportReport(parsed.rejected);
+    if (!parsed.profiles.length) {
+      toast.error(parsed.rejected[0] ?? "No Character Profiles found.");
+      return;
+    }
     setBusy(true);
     try {
       const existing = await listCharacters();
@@ -75,15 +80,27 @@ export function CharacterReferenceLibrary({ selectedIds, onSelectedIdsChange }: 
       await saveCharacters(result.changed);
       setImportText(""); await refresh();
       toast.success(result.added + " added, " + result.updated + " updated." + (parsed.rejected.length ? " " + parsed.rejected.length + " blocks skipped." : ""));
-    } catch (error) { toast.error(error instanceof Error ? error.message : "Bulk import failed."); }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Bulk import failed.";
+      setImportReport((current) => [...current, message]);
+      toast.error(message);
+    }
     finally { setBusy(false); }
   }
 
   async function removeProfile(profile: DraftProfile) {
     if (!confirm(profile.name + " — Delete this character?")) return;
-    await deleteCharacter(profile.id);
-    onSelectedIdsChange(selectedIds.filter((id) => id !== profile.id));
-    await refresh(); toast.success("Character deleted.");
+    setBusy(true);
+    try {
+      await deleteCharacter(profile.id);
+      onSelectedIdsChange(selectedIds.filter((id) => id !== profile.id));
+      await refresh();
+      toast.success("Character deleted.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Character could not be deleted.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -132,6 +149,11 @@ export function CharacterReferenceLibrary({ selectedIds, onSelectedIdsChange }: 
         <p className="hint mt-2">Paste the complete [CHARACTER_PROFILES] block from ChatGPT. Matching REF-IDs update existing characters without creating duplicates.</p>
         <textarea aria-label="Bulk Character Import" className="field mt-2 min-h-36 font-mono text-xs leading-relaxed" value={importText} onChange={(e) => setImportText(e.target.value)} placeholder={"[CHARACTER_PROFILES]\nREF-ID: REF-CHAR-001\nCharacter Name: (ChatGPT generated)\nGender: Male / Female\nRole: ...\nAppearance: ...\nFace Lock: ...\nAge Lock: ...\nHair: ...\nSkin: ...\nBody: ...\nHeight: ...\nOutfit Lock: ...\nWardrobe: ...\nAccessories: ...\nPersonality: ...\nBody Language: ...\nBody / Position Lock: ...\nCharacter Lock: ...\nVoice Lock: ...\n\n=== CHARACTER ===\nREF-ID: REF-CHAR-002\nCharacter Name: ..."} />
         <button className="btn btn-accent mt-2" type="button" disabled={busy || !importText.trim()} onClick={() => void importProfiles()}>{busy ? "Importing..." : "Import Characters"}</button>
+        {importReport.length > 0 && <div className="mt-3 rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-xs" role="alert">
+          <strong>Import report — {importReport.length} issue(s)</strong>
+          <ul className="mt-1 list-disc space-y-1 pl-4">{importReport.map((item, index) => <li key={index}>{item}</li>)}</ul>
+          <button className="btn btn-ghost btn-sm mt-2" type="button" onClick={() => setImportReport([])}>Clear report</button>
+        </div>}
       </details>
       {profiles.length > 0 && <p className="hint">Selected characters are available across the story. The Maker uses only relevant characters for each scene.</p>}
       </>}
