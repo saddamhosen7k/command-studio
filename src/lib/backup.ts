@@ -65,15 +65,6 @@ export function parseBackup(text: string): RestoreResult {
   const scenesRaw = raw["scenes"];
   if (!Array.isArray(scenesRaw) || scenesRaw.length === 0)
     return { ok: false, error: "Backup-এ কোনো Scene নেই।" };
-  const overlongMemoryIndex = scenesRaw.findIndex((item) =>
-    str(((item ?? {}) as Record<string, unknown>)["memory"]).length > 500,
-  );
-  if (overlongMemoryIndex >= 0) {
-    return {
-      ok: false,
-      error: `Scene ${overlongMemoryIndex + 1}: Memory ৫০০ অক্ষরের বেশি। Backup-এর তথ্য ঠিক করে আবার Import করুন।`,
-    };
-  }
   const droppedVideos: number[] = [];
   const scenes = scenesRaw.map((item, i) => {
     const sc = (item ?? {}) as Record<string, unknown>;
