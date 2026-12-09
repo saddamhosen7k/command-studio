@@ -503,7 +503,7 @@ function Index() {
             </div>
             <div>
               <div className="label">ASPECT RATIO</div>
-              <div className="flex flex-wrap gap-2">
+              <div className="aspect-ratio-options flex flex-wrap gap-2">
                 {RATIOS.map((r) => (
                   <button
                     key={r}
