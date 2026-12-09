@@ -52,6 +52,8 @@ describe("ChatGPT prompt command", () => {
     expect(command).toContain("[IMAGE_PROMPT]");
     expect(command).toContain("[VIDEO_AUDIO_PROMPT]");
     expect(command).toContain("[SCENE_MEMORY]");
+    expect(command).toContain("There is NO fixed character limit for SCENE_MEMORY");
+    expect(command).not.toContain("at most 500 characters for the NEXT Scene");
     expect(command).toContain("HARD MAXIMUM: 5,000 characters total");
     expect(command).not.toContain("বাংলা Scene Description");
   });
