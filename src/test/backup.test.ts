@@ -161,7 +161,7 @@ describe("portable JSON backup", () => {
     const raw = { app: "story-prompt-maker", version: 4, duration: 10, ratio: "16:9", scenes: [scene], characterLibrary: { profiles: [profile, duplicate], images: [] } };
     const result = parseBackup(JSON.stringify(raw));
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error).toContain("Internal Character ID");
+    if (!result.ok) expect(result.error).toContain("Internal ID");
   });
 
   it("rejects duplicate Character REF-IDs", () => {
