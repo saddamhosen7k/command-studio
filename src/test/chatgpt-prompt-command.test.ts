@@ -161,7 +161,7 @@ describe("ChatGPT prompt command", () => {
       ratio: "16:9",
       characters: [],
     });
-    expect(command).toContain("preserve every supplied dialogue line exactly in its original language");
+    expect(command).toContain("Preserve every dialogue line verbatim and attribute it to its exact speaker.");
     expect(command).toContain("Never assume Bengali or any accent");
   });
 
