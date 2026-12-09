@@ -86,6 +86,8 @@ function Index() {
   const [chatGPTResultOpen, setChatGPTResultOpen] = useState(false);
   const [referenceAssetsOpen, setReferenceAssetsOpen] = useState(false);
   const restoreInput = useRef<HTMLInputElement>(null);
+  const manualCopyRef = useRef<HTMLTextAreaElement>(null);
+  const [manualCopy, setManualCopy] = useState<{ label: string; text: string } | null>(null);
 
   useEffect(() => {
     try {
@@ -130,6 +132,13 @@ function Index() {
   useEffect(() => {
     if (loaded) localStorage.setItem(KEY, JSON.stringify(s));
   }, [s, loaded]);
+
+  useEffect(() => {
+    if (manualCopy) {
+      manualCopyRef.current?.focus();
+      manualCopyRef.current?.select();
+    }
+  }, [manualCopy]);
 
   const rawScene = s.scenes[s.active] ?? blank();
   const scene: Scene = {
@@ -359,8 +368,14 @@ function Index() {
       toast.error(`Video prompt exceeds ${VIDEO_LIMIT} characters — copying is disabled.`);
       return;
     }
-    await navigator.clipboard.writeText(text);
-    toast.success(`${label} কপি হয়েছে`);
+    try {
+      await navigator.clipboard.writeText(text);
+      setManualCopy(null);
+      toast.success(`${label} কপি হয়েছে`);
+    } catch {
+      setManualCopy({ label, text });
+      toast.error("Automatic Copy কাজ করেনি। নিচের Manual Copy box থেকে Ctrl+C চাপুন।");
+    }
   }
 
   function clearAll() {
@@ -372,6 +387,27 @@ function Index() {
 
   return (
     <main className="min-h-screen bg-background px-3 py-4 text-foreground sm:px-4 sm:py-5">
+      {manualCopy && (
+        <section className="mx-auto mb-3 max-w-screen-2xl rounded-lg border border-amber-500/50 bg-amber-500/10 p-3" role="alert">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-sm font-semibold">Manual Copy — {manualCopy.label}</p>
+              <p className="text-xs text-muted-foreground">লেখাটি Select করা আছে। এখন Ctrl+C চাপুন।</p>
+            </div>
+            <button type="button" className="btn btn-ghost px-3 py-1.5 text-xs" onClick={() => setManualCopy(null)}>Close</button>
+          </div>
+          <textarea
+            ref={manualCopyRef}
+            aria-label="Manual Copy Text"
+            readOnly
+            className="field mt-2 min-h-24 select-text font-mono text-xs"
+            value={manualCopy.text}
+            onFocus={(event) => event.currentTarget.select()}
+            onClick={(event) => event.currentTarget.select()}
+          />
+          <p className="mt-1 text-xs text-muted-foreground">আবার Select করতে box-এর ভেতরে click করুন, তারপর Ctrl+C চাপুন।</p>
+        </section>
+      )}
       <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-2 xl:grid-cols-2">
         <div className="contents">
         <section className="card-blue min-w-0 xl:col-span-2">
