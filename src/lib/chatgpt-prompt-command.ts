@@ -183,7 +183,7 @@ CURRENT SCENE: exact Scene number and title.
 
 1) CHARACTER REFERENCES TO ATTACH
 For every character who is visible, speaking or directly participating:
-- Character Name — exact REF-ID
+- Character Name — exact REF-ID. If no profile/REF-ID exists, write REF-ID NOT AVAILABLE — CHARACTER PROFILE NEEDED; never invent one. Still name the character and explain that the user should add/import a Character Profile and select the matching image before generation.
 - Why this character reference is needed in this Scene (visible / speaking / action).
 - IMAGE TO SELECT: tell the user to choose the matching saved face/body reference image for this exact character and attach it as a Character/Subject reference in Google Flow or PixVerse.
 - IMAGE STATUS: Written profile available; image must be selected and attached manually, because Story Command Studio stores profiles, not image files.
@@ -192,7 +192,7 @@ Do not list absent characters or invent REF-IDs. If no character is present, say
 2) LOCATION / ENVIRONMENT REFERENCE TO ATTACH
 Name the exact location used in this Scene, taken from the Scene Story or Master Visual Lock.
 - If an actual location reference image and exact REF-ID were supplied: list the exact location name + REF-ID and say to attach that image as the Environment/Location reference.
-- If no location image/REF-ID was supplied: write exactly LOCATION IMAGE NOT PROVIDED — NO REF-ID. Then describe the specific location image the user should select or create: preferably a clean, wide establishing view of the correct place, matching the Master Visual Lock, with no characters and no added signage/text. Tell the user to attach it as the Environment/Location reference where the tool supports it. Never invent a location REF-ID.
+- If no location image/REF-ID was supplied: write exactly LOCATION IMAGE NOT PROVIDED — NO REF-ID. Then provide a short LOCATION IMAGE BRIEF describing the specific image the user should select or create: preferably a clean, wide establishing view of the correct place, matching the Master Visual Lock, with no characters and no added signage/text. Tell the user to attach it as the Environment/Location reference where the tool supports it. Never invent a location REF-ID.
 - If the Scene has no identifiable location, say No separate location reference needed.
 
 3) PROP REFERENCES
