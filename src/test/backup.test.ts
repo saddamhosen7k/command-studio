@@ -126,6 +126,22 @@ describe("portable JSON backup", () => {
     if (!result.ok) expect(result.error).toContain("Aspect Ratio");
   });
 
+  it("rejects whitespace and unsupported aspect ratios", () => {
+    for (const ratio of ["   ", "4:3"]) {
+      const result = parseBackup(makeBackup({ masterLock: "", voiceLock: "", duration: 10, ratio, scenes: [scene] }));
+      expect(result.ok).toBe(false);
+    }
+  });
+
+  it("rejects unsupported video durations", () => {
+    for (const duration of [0, 7, 30, 10.5, Number.NaN]) {
+      const raw = { app: "story-prompt-maker", version: 4, duration, ratio: "16:9", scenes: [scene] };
+      const result = parseBackup(JSON.stringify(raw));
+      expect(result.ok).toBe(false);
+      if (!result.ok) expect(result.error).toContain("Duration");
+    }
+  });
+
   it("accepts each supported aspect ratio", () => {
     for (const ratio of ["16:9", "9:16", "1:1"]) {
       const result = parseBackup(makeBackup({
@@ -138,6 +154,22 @@ describe("portable JSON backup", () => {
       expect(result.ok).toBe(true);
       if (result.ok) expect(result.data.ratio).toBe(ratio);
     }
+  });
+
+  it("rejects duplicate internal Character IDs even when REF-IDs differ", () => {
+    const duplicate = { ...profile, id: "profile-maya-2", refId: "REF-CHAR-002", name: "Rimi" };
+    const raw = { app: "story-prompt-maker", version: 4, duration: 10, ratio: "16:9", scenes: [scene], characterLibrary: { profiles: [profile, duplicate], images: [] } };
+    const result = parseBackup(JSON.stringify(raw));
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain("Internal Character ID");
+  });
+
+  it("rejects duplicate Character REF-IDs", () => {
+    const duplicate = { ...profile, id: "profile-maya-2", name: "Rimi", refId: "ref-char-001" };
+    const raw = { app: "story-prompt-maker", version: 4, duration: 10, ratio: "16:9", scenes: [scene], characterLibrary: { profiles: [profile, duplicate], images: [] } };
+    const result = parseBackup(JSON.stringify(raw));
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain("REF-ID");
   });
 
   it("rejects malformed character image records", () => {
