@@ -194,25 +194,26 @@ function Index() {
     if (parsed.memory !== undefined) {
       values.memory = parsed.memory;
     }
-    const currentScene = s.scenes[targetIndex] ?? blank();
-    const fillableKeys = (["referenceAssets", "image", "video", "memory"] as const)
-      .filter((key) => values[key] !== undefined && !String(currentScene[key] ?? "").trim());
-    const filledCount = fillableKeys.length;
-    const fillPatch = Object.fromEntries(
-      fillableKeys.map((key) => [key, values[key]]),
+    // APPLY always replaces every section present in the new ChatGPT result,
+    // even when the corresponding Scene field already contains older text.
+    const replaceKeys = (["referenceAssets", "image", "video", "memory"] as const)
+      .filter((key) => values[key] !== undefined);
+    const replacedCount = replaceKeys.length;
+    const replacePatch = Object.fromEntries(
+      replaceKeys.map((key) => [key, values[key]]),
     ) as Partial<Scene>;
     setS((state) => ({
       ...state,
       scenes: state.scenes.map((item, index) =>
-        index === targetIndex ? { ...item, ...fillPatch, ...(filledCount ? { status: "filled" as const } : {}) } : item,
+        index === targetIndex ? { ...item, ...replacePatch, ...(replacedCount ? { status: "filled" as const } : {}) } : item,
       ),
     }));
 
     setChatGPTResult("");
-    if (filledCount) {
-      toast.success(`শুধু Scene ${String(targetIndex + 1).padStart(2, "0")}-এর ${filledCount}টি খালি ঘর পূরণ হয়েছে। আগে থেকে থাকা লেখা অপরিবর্তিত।`);
+    if (replacedCount) {
+      toast.success(`Scene ${String(targetIndex + 1).padStart(2, "0")}-এর ${replacedCount}টি section নতুন ChatGPT Result দিয়ে Replace হয়েছে।`);
     } else {
-      toast.info("এই Scene-এর পূরণ করার মতো কোনো খালি Prompt ঘর নেই। আগের লেখা অপরিবর্তিত রাখা হয়েছে।");
+      toast.info("নতুন Result-এ প্রয়োগ করার মতো কোনো section পাওয়া যায়নি।");
     }
     setError(resultWarnings.join(" "));
   }
