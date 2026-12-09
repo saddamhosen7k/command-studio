@@ -224,28 +224,31 @@ Never output a bare REF-ID list without telling the user what image to select an
 Write one standalone, exceptionally detailed, production-grade image-generation prompt matching the exact user-requested visual medium and style. NO CHARACTER LIMIT, NO TARGET LENGTH, NO COMPRESSION, NO TRUNCATION. This applies to both character reference image prompts and scene image prompts. Include every useful supplied identity/anatomy/material/texture/face/body/outfit/accessory lock; all relevant exact REF-IDs and every relevant supplied reference asset without an arbitrary reference-count cap; location; decisive moment; composition; action; environment; foreground/midground/background; props; camera/framing/lens/focus/depth of field; lighting/shadows; material response; micro-textures; atmosphere; continuity; and aspect ratio ${input.ratio}. Use as much detail as genuinely needed for the highest achievable image fidelity in the user's image tool. For character reference imagery, describe all visible stable identifying features in exceptional detail and prioritize clear, faithful reference presentation. One coherent image only, never a collage/storyboard unless explicitly requested. Do not invent missing traits or impose human anatomy, live-action or photorealism on an incompatible requested style. Never shorten this prompt to match the video prompt limit.
 
 [VIDEO_AUDIO_PROMPT]
-Write one standalone professional video-generation prompt in the requested output language (English by default when no language is specified), with integrated audio direction. HARD MAXIMUM: 5,000 characters total. PIXVERSE ABSOLUTE HARD CAP: the COMPLETE VIDEO_AUDIO_PROMPT block must be 5,000 characters maximum. 5,001 characters is forbidden. Count every letter, digit, punctuation mark, space, tab and line break in the final prompt after formatting. Count only the content inside this block; exclude the [VIDEO_AUDIO_PROMPT] label and all other blocks. Preferred safe target: 4,200–4,300 characters; never aim for exactly 5,000. State exact duration ${input.duration} seconds and aspect ratio ${input.ratio}. Include:
-- Master/character identity, face, age, body, outfit and visual continuity locks wherever source facts exist.
-- Location/environment continuity, time, lighting and screen direction.
-- A physically possible action timeline with timed beats that fit the exact duration.
-- Motivated camera framing and movement; preserve the 180-degree axis and spatial relationships.
-- Every supplied dialogue line verbatim in its original language, assigned to the correct speaker. Do not add, translate, shorten or omit dialogue.
-- For each actual speaker only, apply the highest-priority available Voice Lock and exact requested language/accent/pronunciation; do not assume Bengali. Preserve voice identity while allowing scene-specific emotion to vary. Use accurate speaker-only lip-sync when applicable; silent characters must not speak.
-- Integrated audio: clear foreground dialogue, natural breathing, scene ambience, restrained relevant SFX and subtle instrumental BGM only when appropriate; dialogue must remain clearly audible.
-- ABSOLUTE NO ON-SCREEN TEXT: the entire video frame must contain ZERO visible writing in EVERY frame. No Bengali, English or other-language text; no subtitles, captions, translated dialogue, titles, headings, labels, logos, watermarks, signs, banners, UI, readable text on walls, doors, windows, clothes, phones, screens, posters, menus, papers, packaging or background objects. Do not render spoken dialogue as written words. If a real-world object would normally contain writing, keep it blank, remove the writing or make it fully unreadable without adding pseudo-letters. No decorative typography or graphic overlays. Spoken dialogue is audio only, with accurate speaker-only lip-sync. This rule is mandatory even if dialogue is Bengali.
-- End the VIDEO_AUDIO_PROMPT with this exact final line: ABSOLUTE ZERO ON-SCREEN TEXT — NO SUBTITLES, NO CAPTIONS, NO BENGALI WRITING, NO ENGLISH WRITING, NO LETTERS, NO LOGOS, NO WATERMARKS. SPOKEN DIALOGUE ONLY.
-- No singing, lyrics, narrator, voice-over, filler words, ad-libs or crowd speech unless explicitly requested by the story or production instructions.
-- Concise negative constraints for identity drift, face morphing, outfit changes, extra/duplicate characters, random location changes, bad anatomy/hands, impossible movement, lip-sync mismatch, clipped dialogue, noise/flicker/jitter, unwanted cuts and unwanted audio.
+Write ONE standalone video-generation prompt with integrated audio. HARD MAXIMUM: 5,000 characters total, counting every space, punctuation mark and line break inside this block (exclude only its header). TARGET 4,200–4,400 characters for a safety buffer.
 
+COMPACT WRITING RULES:
+- Use concise production language, short labeled lines and compact time beats. Avoid blank lines, long explanations, decorative separators and repeated introductions.
+- State each global instruction once. Do not repeat character identity, outfit/accessories, location, lighting, camera, lip-sync or negative constraints across multiple sections.
+- Describe each relevant character once with exact name + REF-ID and only essential identifying traits needed to prevent drift. Describe the location, props and continuity once.
+- Use compact timeline entries (time range: action/reaction). Include only events that happen in this scene.
+- Preserve EVERY supplied dialogue line verbatim, in its original language and assigned to the exact speaker. Never shorten, translate, paraphrase or omit dialogue.
+- Give concise voice/delivery notes only for actual speakers. Use speaker-only lip-sync; silent characters keep mouths still.
+- Combine ambience, BGM and SFX into concise audio directions. Keep speech clear. No unrequested narrator, voice-over, singing, filler, ad-libs or crowd speech.
+- Include exact duration ${input.duration} seconds and aspect ratio ${input.ratio}; necessary camera movement, screen direction and continuity; essential lighting and final action.
+- Include one concise ZERO ON-SCREEN TEXT instruction and one consolidated negative-constraints line. The exact mandatory final line below must appear once, as the final line.
+- Remove unnecessary blank lines and repeated spaces/tabs, but NEVER remove spaces between words or alter dialogue/punctuation. Keep formatting readable.
+- Preserve all essential story beats, character identity, location, props, lighting, camera, audio cues and ending state. Do not sacrifice story accuracy for brevity.
+
+FINAL CHARACTER-COUNT GATE:
+Draft the complete block, count it, then compress repeated explanations/nonessential adjectives and recount until it is 5,000 characters or fewer. Target 4,200–4,400. Do not merely state a count without verifying it. If dialogue plus minimum essential directions cannot fit, explain that the source dialogue must be shortened; never output an over-limit prompt.
+
+Final line MUST be exactly:
+ABSOLUTE ZERO ON-SCREEN TEXT — NO SUBTITLES, NO CAPTIONS, NO BENGALI WRITING, NO ENGLISH WRITING, NO LETTERS, NO LOGOS, NO WATERMARKS. SPOKEN DIALOGUE ONLY.
 [SCENE_MEMORY]
 Write a concise ending-state memory of at most 500 characters for the NEXT Scene. State the final character positions, action, expressions, hand-held props, wardrobe/state changes, location and camera end state, plus the continuity detail the next Scene must preserve. Do not add events that did not occur in the current Scene.
 
-FINAL PIXVERSE CHARACTER-COUNT GATE — MANDATORY:
-1. Finish writing and formatting the entire VIDEO_AUDIO_PROMPT block first.
-2. Count every character in that complete block's content, including spaces, punctuation, tabs and line breaks. Exclude only the [VIDEO_AUDIO_PROMPT] header and other output blocks.
-3. If the count is 5,001 or more, rewrite more concisely and recount. Repeat until the final count is 5,000 or fewer. Never output an over-limit video prompt. Aim for 4,200–4,300 as a safety buffer.
-4. Preserve every supplied dialogue line verbatim. Never cut, shorten, translate or paraphrase dialogue. Reduce repetition and redundant wording in directions instead. If verbatim dialogue plus minimum essential directions cannot fit, do not produce an invalid prompt; clearly state that the user must shorten the source dialogue before a compliant PixVerse prompt can be made.
-5. The 5,000-character cap applies ONLY to VIDEO_AUDIO_PROMPT. IMAGE_PROMPT and REFERENCE_ASSETS have NO fixed character or item-count limits; never apply the video limit to image prompts or references.
+FINAL CHARACTER-COUNT GATE — MANDATORY:
+Count the complete VIDEO_AUDIO_PROMPT content after final formatting. Maximum 5,000 characters; target 4,200–4,400. If over, remove redundant wording, repeated locks, blank lines and nonessential adjectives, then recount until compliant. Never alter dialogue or remove essential scene information. If the dialogue and minimum directions cannot fit, flag the source dialogue as needing user revision. This limit applies ONLY to VIDEO_AUDIO_PROMPT; IMAGE_PROMPT and REFERENCE_ASSETS have no character/reference-count cap.
 
 `;
 }
