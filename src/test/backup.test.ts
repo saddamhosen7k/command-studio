@@ -157,7 +157,7 @@ describe("portable JSON backup", () => {
   });
 
   it("rejects duplicate internal Character IDs even when REF-IDs differ", () => {
-    const duplicate = { ...profile, id: "profile-maya-2", refId: "REF-CHAR-002", name: "Rimi" };
+    const duplicate = { ...profile, refId: "REF-CHAR-002", name: "Rimi" };
     const raw = { app: "story-prompt-maker", version: 4, duration: 10, ratio: "16:9", scenes: [scene], characterLibrary: { profiles: [profile, duplicate], images: [] } };
     const result = parseBackup(JSON.stringify(raw));
     expect(result.ok).toBe(false);
