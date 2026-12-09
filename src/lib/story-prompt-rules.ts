@@ -92,6 +92,18 @@ VIDEO + AUDIO PROMPT QUALITY — STRICT COMPACT MODE
 - Preserve all essential story beats, exact dialogue, speaker identity, requested duration/aspect ratio, character identity, location, props, lighting, camera continuity, audio cues and final scene state.
 - If exact dialogue plus minimum essential directions cannot fit, do not output an over-limit prompt; tell the user the source dialogue must be shortened.
 - Final line MUST be exactly: ABSOLUTE ZERO ON-SCREEN TEXT — NO SUBTITLES, NO CAPTIONS, NO BENGALI WRITING, NO ENGLISH WRITING, NO LETTERS, NO LOGOS, NO WATERMARKS. SPOKEN DIALOGUE ONLY.
+CHARACTER / OBJECT / SPATIAL / DIALOGUE CONTINUITY — HARD PRODUCTION LOCK
+- Before drafting, construct one current-scene continuity ledger. The same ledger must govern image prompt, video prompt and next-scene memory; never write conflicting versions.
+- Character instances: exactly one instance per actual character and exact REF-ID. Preserve cast count; no duplicates, clones, unexplained entrances/exits, disappearance, reappearance, teleportation or position swapping. Occlusion does not erase a character.
+- Canonical appearance/outfit: carry all supplied face/body/hair/footwear and outfit facts exactly, including garment type/cut, color, fabric/texture, neckline, sleeves, pattern, embroidery, trim, jewellery and accessories. Reuse the same canonical details in image and video prompts. No frame-to-frame redesign or morphing. Only an explicit user-authored wardrobe change permits a specified change.
+- Spatial blocking: assign each present character a supported screen position, depth, seat/side and relation to others. For movement, state start → path/waypoint → stop. Characters not instructed to move remain in place. Preserve screen direction and spacing.
+- Object permanence: inventory all important food, plates, furniture, handheld props and carried objects. Assign scene-local labels if no formal Prop REF-ID exists; never invent a library REF-ID. Track initial location, holder and state. Objects remain present and unchanged through movement, occlusion and camera changes unless an explicit story action moves, consumes, transfers, breaks or removes them.
+- Dialogue targeting: for each line identify speaker and intended addressee. Before speech starts, orient speaker's eyes, head and upper body toward the addressee's established physical position. Maintain that gaze through the whole line; the addressee looks back and reacts. No unintended camera/audience gaze or gaze toward unrelated characters/objects. Mouth movement begins only after orientation.
+- Camera safety: camera movement changes viewpoint, not world positions. Prefer a stable master shot for multi-character scenes. Do not use reframing/cuts that accidentally hide required cast/props, reverse screen direction or contradict eye-lines. Preserve axis and spatial continuity across any necessary cut.
+- Previous-scene memory is the starting-state authority. Carry forward cast, identity/outfit, positions, gaze, object holders/locations/states, screen direction and camera end state. Change only what the current story explicitly changes.
+- Validate before output: exact cast and one instance per REF-ID; all supplied identity/outfit details; object inventory/state; blocking and movement path; dialogue speaker/addressee/eye-line; camera compatibility; previous-scene continuity; exact dialogue; and image/video/memory agreement. Do not invent missing facts; mark unavailable details as unspecified.
+- These prompt locks improve consistency but cannot guarantee deterministic frame-level behavior from an external video model. Never promise perfect frame consistency. Use supported reference images, source frames and shorter continuous shots where available.
+
 CONTINUITY
 - Master Visual Lock is the recurring identity/world/style bible.
 - Previous Scene Memory is the primary source for the immediate prior final state.
@@ -110,8 +122,8 @@ Return exactly FOUR blocks, in this exact order and with these exact headers, in
 [REFERENCE_ASSETS] is metadata, not a generation prompt. List only assets genuinely needed for the current scene and preserve exact REF-IDs.
 [IMAGE_PROMPT] is one standalone image-generation prompt.
 [VIDEO_AUDIO_PROMPT] is one standalone video-generation prompt with integrated audio direction.
-[SCENE_MEMORY] is metadata, not a generation prompt; maximum 500 characters. Describe only the final scene state needed for the next scene.
+[SCENE_MEMORY] is metadata, not a generation prompt. NO FIXED CHARACTER LIMIT. Preserve the complete factual ending-state ledger needed for the next scene; never truncate continuity-critical details.
 
 FINAL QUALITY GATE
-Before returning, silently verify: correct story/current scene; correct story-wide authorized profiles; only relevant current-scene cast; exact REF-IDs; all supplied identity locks; speaker-specific voice priority; exact dialogue; requested visual style; exact duration/aspect ratio; correct references; previous-scene continuity; no invented attributes/events; VIDEO_AUDIO_PROMPT <= 5,000 characters INCLUDING spaces, punctuation and line breaks, with a final recount after formatting; SCENE_MEMORY <= 500 characters.
+Before returning, silently verify: correct story/current scene; correct story-wide authorized profiles; only relevant current-scene cast; exact REF-IDs; all supplied identity locks; speaker-specific voice priority; exact dialogue; requested visual style; exact duration/aspect ratio; correct references; previous-scene continuity; no invented attributes/events; VIDEO_AUDIO_PROMPT <= 5,000 characters INCLUDING spaces, punctuation and line breaks, with a final recount after formatting; SCENE_MEMORY has no fixed character limit; preserve all continuity-critical ending-state facts.
 `;
