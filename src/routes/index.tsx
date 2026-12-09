@@ -208,6 +208,20 @@ function Index() {
     const replaceKeys = (["referenceAssets", "image", "video", "memory"] as const)
       .filter((key) => values[key] !== undefined);
     const replacedCount = replaceKeys.length;
+    const sectionLabels: Record<(typeof replaceKeys)[number], string> = {
+      referenceAssets: "REFERENCE ASSETS",
+      image: "IMAGE PROMPT",
+      video: "VIDEO PROMPT",
+      memory: "SCENE MEMORY",
+    };
+    const overwritten = replaceKeys.filter((key) => Boolean(s.scenes[targetIndex]?.[key]?.trim()));
+    if (overwritten.length) {
+      const names = overwritten.map((key) => sectionLabels[key]).join(", ");
+      const confirmed = window.confirm(
+        `Scene ${String(targetIndex + 1).padStart(2, "0")}-এ ${names} section-এ আগের লেখা আছে। APPLY করলে এই section-গুলোর পুরোনো লেখা নতুন ChatGPT Result দিয়ে Replace হবে। Result-এ নেই এমন section অপরিবর্তিত থাকবে। চালিয়ে যাবেন?`,
+      );
+      if (!confirmed) return;
+    }
     const replacePatch = Object.fromEntries(
       replaceKeys.map((key) => [key, values[key]]),
     ) as Partial<Scene>;
@@ -625,7 +639,7 @@ function Index() {
               <div className="flex justify-end">
                 <button className="btn btn-ghost" disabled={!chatGPTResult} onClick={() => setChatGPTResult("")}>CLEAR</button>
               </div>
-              <p className="hint">শুধু বর্তমান Scene-এর খালি Prompt ঘরগুলো পূরণ হবে। আগের লেখা বদলাবে না।</p>
+              <p className="hint">APPLY করলে Result-এ থাকা section-গুলো বর্তমান Scene-এ Replace হবে। কোনো section-এ আগের লেখা থাকলে আগে Confirmation চাইবে; Result-এ নেই এমন section অপরিবর্তিত থাকবে।</p>
             </div>}
           </div>
           <div className="min-w-0 rounded-lg border border-border bg-background/20 p-2">
