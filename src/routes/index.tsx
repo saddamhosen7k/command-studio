@@ -395,6 +395,8 @@ function Index() {
   function clearAll() {
     if (!confirm("সব দৃশ্য, মাস্টার লক ও আউটপুট মুছে যাবে। নিশ্চিত?")) return;
     setS({ ...initial, projectId: s.projectId || LOCAL_PROJECT_ID });
+    setChatGPTResult("");
+    setManualCopy(null);
     setError("");
   }
 
