@@ -53,7 +53,19 @@ export function parseCharacterProfiles(text: string): ProfileParseResult {
     for (const [key] of PROFILE_FIELDS) { const value = fields[key]; if (value) profile[key] = value; }
     profiles.push(profile);
   });
-  return { profiles, rejected };
+  const refIdCounts = new Map<string, number>();
+  for (const profile of profiles) {
+    const normalized = profile.refId.trim().toUpperCase();
+    refIdCounts.set(normalized, (refIdCounts.get(normalized) ?? 0) + 1);
+  }
+  const duplicateRefIds = new Set(
+    [...refIdCounts.entries()].filter(([, count]) => count > 1).map(([refId]) => refId),
+  );
+  const safeProfiles = profiles.filter((profile) => !duplicateRefIds.has(profile.refId.trim().toUpperCase()));
+  for (const refId of duplicateRefIds) {
+    rejected.push(`REF-ID ${refId} একাধিকবার এসেছে। Duplicate block-গুলো Import করা হয়নি; প্রতিটি Character-এর জন্য আলাদা REF-ID দিন।`);
+  }
+  return { profiles: safeProfiles, rejected };
 }
 export type UpsertResult = { profiles: CharacterProfile[]; changed: CharacterProfile[]; added: number; updated: number };
 export function upsertProfilesByRefId(existing: CharacterProfile[], incoming: ImportedProfile[], now: number, makeId: () => string): UpsertResult {
