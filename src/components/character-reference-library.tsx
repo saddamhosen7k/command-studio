@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { toast } from "sonner";
-import { deleteCharacter, listCharacters, nextCharacterRefId, saveCharacter, type CharacterProfile } from "@/lib/character-library";
+import { deleteCharacter, listCharacters, nextCharacterRefId, saveCharacter, saveCharacters, type CharacterProfile } from "@/lib/character-library";
 import { parseCharacterProfiles, upsertProfilesByRefId } from "@/lib/character-import";
 
 type Props = { selectedIds: string[]; onSelectedIdsChange: (ids: string[]) => void };
@@ -72,7 +72,7 @@ export function CharacterReferenceLibrary({ selectedIds, onSelectedIdsChange }: 
     try {
       const existing = await listCharacters();
       const result = upsertProfilesByRefId(existing, parsed.profiles, Date.now(), makeId);
-      for (const profile of result.changed) await saveCharacter(profile);
+      await saveCharacters(result.changed);
       setImportText(""); await refresh();
       toast.success(result.added + " added, " + result.updated + " updated." + (parsed.rejected.length ? " " + parsed.rejected.length + " blocks skipped." : ""));
     } catch (error) { toast.error(error instanceof Error ? error.message : "Bulk import failed."); }
