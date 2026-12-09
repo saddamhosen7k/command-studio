@@ -83,16 +83,32 @@ export function assertUniqueCharacterRefId(
 }
 
 export async function saveCharacter(profile: CharacterProfile): Promise<void> {
-  const existing = await listCharacters();
-  assertUniqueCharacterRefId(existing, profile);
+  await saveCharacters([profile]);
+}
+
+/** Validate and save a group of profiles in one IndexedDB transaction. */
+export async function saveCharacters(profilesToSave: CharacterProfile[]): Promise<void> {
+  if (!profilesToSave.length) return;
+  const working = await listCharacters();
+  for (const profile of profilesToSave) {
+    const normalizedProfile = { ...profile, refId: normalizeCharacterRefId(profile.refId) };
+    assertUniqueCharacterRefId(working, normalizedProfile);
+    const existingIndex = working.findIndex((item) => item.id === normalizedProfile.id);
+    if (existingIndex >= 0) working[existingIndex] = normalizedProfile;
+    else working.push(normalizedProfile);
+  }
   const db = await openDb();
   try {
     const tx = db.transaction(PROFILES, "readwrite");
-    tx.objectStore(PROFILES).put({ ...profile, updatedAt: Date.now() });
+    const store = tx.objectStore(PROFILES);
+    const updatedAt = Date.now();
+    for (const profile of profilesToSave) {
+      store.put({ ...profile, refId: normalizeCharacterRefId(profile.refId), updatedAt });
+    }
     await new Promise<void>((resolve, reject) => {
       tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error ?? new Error("চরিত্র সংরক্ষণ হয়নি।"));
-      tx.onabort = () => reject(tx.error ?? new Error("চরিত্র সংরক্ষণ বাতিল হয়েছে।"));
+      tx.onerror = () => reject(tx.error ?? new Error("Character Import সংরক্ষণ হয়নি।"));
+      tx.onabort = () => reject(tx.error ?? new Error("Character Import বাতিল হয়েছে; কোনো Profile সংরক্ষণ হয়নি।"));
     });
   } finally { db.close(); }
 }
