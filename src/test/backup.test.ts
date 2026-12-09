@@ -96,21 +96,21 @@ describe("portable JSON backup", () => {
     expect(result.data.characterLibrary).toBeUndefined();
   });
 
-  it("rejects a backup with Scene Memory over 500 characters instead of truncating it", () => {
-    const oversized = JSON.stringify({
-      app: "story-prompt-maker",
-      version: 4,
+  it("restores Scene Memory longer than 500 characters without truncating it", () => {
+    const longMemory = "Continuity detail. ".repeat(500);
+    const backup = makeBackup({
       masterLock: "",
       voiceLock: "",
       duration: 10,
       ratio: "16:9",
-      scenes: [{ story: "Scene", image: "", video: "", memory: "x".repeat(501), referenceAssets: "" }],
+      scenes: [{ ...scene, memory: longMemory }],
     });
-    const result = parseBackup(oversized);
-    expect(result.ok).toBe(false);
-    if (result.ok) return;
-    expect(result.error).toContain("Scene 1");
-    expect(result.error).toContain("৫০০");
+
+    const result = parseBackup(backup);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.scenes[0]?.memory).toBe(longMemory);
+    expect(result.data.scenes[0]?.memory.length).toBeGreaterThan(500);
   });
 
   it("rejects malformed character image records", () => {
