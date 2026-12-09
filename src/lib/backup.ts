@@ -114,6 +114,14 @@ export function parseBackup(text: string): RestoreResult {
     })) {
       return { ok: false, error: "Backup-এ কোনো চরিত্রের তথ্য অসম্পূর্ণ।" };
     }
+    const profileIds = profiles.map((item) => (item as Record<string, unknown>)["id"] as string);
+    if (new Set(profileIds).size !== profileIds.length || profileIds.some((id) => !id.trim())) {
+      return { ok: false, error: "Backup-এ Duplicate বা খালি Character ID পাওয়া গেছে। প্রতিটি Character-এর Internal ID আলাদা হতে হবে।" };
+    }
+    const refIds = profiles.map((item) => ((item as Record<string, unknown>)["refId"] as string).trim().toUpperCase());
+    if (refIds.some((id) => !id) || new Set(refIds).size !== refIds.length) {
+      return { ok: false, error: "Backup-এ Duplicate বা খালি REF-ID পাওয়া গেছে। প্রতিটি Character-এর REF-ID আলাদা করুন।" };
+    }
     if (images.some((item) => !item || typeof item !== "object" ||
       typeof (item as Record<string, unknown>)["id"] !== "string" ||
       typeof (item as Record<string, unknown>)["profileId"] !== "string" ||
@@ -122,6 +130,11 @@ export function parseBackup(text: string): RestoreResult {
       return { ok: false, error: "Backup-এ কোনো Reference ছবির তথ্য অসম্পূর্ণ।" };
     }
     const imageRecords = images as CharacterLibraryBackup["images"];
+    const imageIds = imageRecords.map((image) => image.id);
+    if (new Set(imageIds).size !== imageIds.length || imageIds.some((id) => !id.trim()) ||
+        imageRecords.some((image) => !profileIds.includes(image.profileId))) {
+      return { ok: false, error: "Backup-এ Duplicate Image ID অথবা অজানা Character-এর সঙ্গে যুক্ত ছবি পাওয়া গেছে।" };
+    }
     const totalImageData = imageRecords.reduce((total, image) => total + image.data.length, 0);
     if (imageRecords.some((image) => image.data.length > 20_000_000 ||
         !/^[A-Za-z0-9+/]*={0,2}$/.test(image.data) || !image.type.startsWith("image/")) ||
@@ -135,10 +148,15 @@ export function parseBackup(text: string): RestoreResult {
   }
   const rawRatio = raw["ratio"];
   const supportedRatios = ["16:9", "9:16", "1:1"];
-  if (rawRatio !== undefined && (typeof rawRatio !== "string" || (rawRatio.trim() !== "" && !supportedRatios.includes(rawRatio)))) {
+  const normalizedRatio = typeof rawRatio === "string" ? rawRatio.trim() : rawRatio;
+  if (rawRatio !== undefined && (typeof normalizedRatio !== "string" || !supportedRatios.includes(normalizedRatio))) {
     return { ok: false, error: "Backup-এর Aspect Ratio সঠিক নয়। 16:9, 9:16 অথবা 1:1 ব্যবহার করুন।" };
   }
-  const duration = typeof raw["duration"] === "number" ? raw["duration"] : 10;
+  const supportedDurations = [6, 8, 10, 12, 15, 20, 22];
+  const duration = raw["duration"] === undefined ? 10 : raw["duration"];
+  if (typeof duration !== "number" || !Number.isInteger(duration) || !supportedDurations.includes(duration)) {
+    return { ok: false, error: "Backup-এর Video Duration সঠিক নয়। 6, 8, 10, 12, 15, 20 অথবা 22 seconds ব্যবহার করুন।" };
+  }
   return {
     ok: true,
     droppedVideos,
@@ -147,7 +165,7 @@ export function parseBackup(text: string): RestoreResult {
       masterLock: str(raw["masterLock"]),
       voiceLock: str(raw["voiceLock"]),
       duration,
-      ratio: str(raw["ratio"]) || "16:9",
+      ratio: typeof normalizedRatio === "string" ? normalizedRatio : "16:9",
       scenes,
       ...(Array.isArray(raw["characterIds"]) ? { characterIds: raw["characterIds"].filter((id): id is string => typeof id === "string") } : {}),
       ...(characterLibrary ? { characterLibrary } : {}),
