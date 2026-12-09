@@ -166,7 +166,7 @@ This is a UNIVERSAL text prompt-writing system supporting any genre, world, spec
 - Voice priority: (1) special Global Voice Lock, (2) that character's Character Library Voice Lock, (3) scene-specific emotional performance. Lower-priority instructions must not contradict higher-priority voice identity.
 - Identify speakers from the exact current-scene dialogue. Only speakers receive Voice Lock instructions; silent characters remain silent. Preserve supplied voice identity, gender presentation, pitch, timbre, texture, accent, pronunciation, speed and speaking style. Emotion may vary. Never assume Bengali or any accent. Missing voice properties remain unspecified.
 - Preserve every dialogue line verbatim and attribute it to its exact speaker. Never exchange voices, add filler/ad-libs/background speech, or animate non-speakers as speaking. Follow the narration policy exactly.
-- Reference assets: include only relevant selected character references, explicitly supplied location/prop references and the immediately previous scene's final image only when useful. Preserve exact REF-IDs. If a written profile exists but no image is supplied, say its written profile is available and its image must be attached manually.
+- Reference assets must be actionable, not just a bare list. For every current-scene character who is visible, speaking or directly participating, list the exact Character Name + REF-ID, why they are needed in this Scene, and instruct the user to manually choose that character's matching saved face/body reference image and attach it as a Character/Subject reference in Google Flow or PixVerse. Story Command Studio stores written profiles only, not image files; never claim an image is already attached. For each current-scene location, state the exact location name from the Scene Story/Master Visual Lock. If an actual location image and REF-ID were supplied, list them and tell the user to attach that image as an Environment/Location reference. If no location image/REF-ID was supplied, explicitly say LOCATION IMAGE NOT PROVIDED — NO REF-ID; then give a short, scene-specific description of the location image the user should select or create (prefer a clean wide establishing view with no characters), and tell them to attach it as the Environment/Location reference where supported. Never invent a location REF-ID. Include props only when an actual supplied prop reference exists. Include the previous Scene final frame only when it exists and materially helps continuity, and explain it is a continuity/frame reference, not a character identity reference. Give a final attachment order and tool-specific fallback: in Google Flow, attach each relevant character image and location image in the available subject/environment reference slots; in PixVerse, if only one reference image is accepted, prioritize the main visible character's face reference and describe the location precisely in the prompt (do not combine unrelated references into a collage).
 - Preserve every user-supplied instruction from the story and locks. Do not introduce unrelated characters, narration or additional dialogue.
 
 ## AUTHORITATIVE STORY COMMAND STUDIO GLOBAL RULES
@@ -177,12 +177,34 @@ ${STORY_PROMPT_RULES}
 Return exactly FOUR tagged blocks in this order inside ONE fenced code block, with no introduction or extra text. There are exactly TWO actual written prompts: IMAGE_PROMPT and VIDEO_AUDIO_PROMPT. REFERENCE_ASSETS and SCENE_MEMORY are metadata, not extra prompts. Use exact headers [REFERENCE_ASSETS], [IMAGE_PROMPT], [VIDEO_AUDIO_PROMPT], [SCENE_MEMORY].
 
 [REFERENCE_ASSETS]
-Output ONLY the reference assets that are genuinely needed to create THIS CURRENT SCENE. Keep this block short, clean and list-only:
-- Character: exact character name + exact REF-ID (only if that character is visible, speaking or directly participating in this Scene).
-- Location: exact location name + exact REF-ID, only when a location reference was explicitly supplied and is needed for this Scene.
-- Prop: exact prop name + exact REF-ID, only when a supplied prop reference is needed for this Scene.
-- Previous-scene final frame: include only when essential for visual/spatial continuity and an actual reference exists.
-Do NOT add explanations, attachment instructions, descriptions, generic notes, headings for unused asset types, "not needed" statements, or unrelated references. Do NOT invent names or REF-IDs. If no supplied reference is needed, leave this block empty after [REFERENCE_ASSETS].
+Make this block a practical, scene-by-scene reference checklist. Do NOT leave the user guessing what to attach. Include only items relevant to THIS CURRENT SCENE, but include clear instructions for each item.
+
+CURRENT SCENE: exact Scene number and title.
+
+1) CHARACTER REFERENCES TO ATTACH
+For every character who is visible, speaking or directly participating:
+- Character Name — exact REF-ID
+- Why this character reference is needed in this Scene (visible / speaking / action).
+- IMAGE TO SELECT: tell the user to choose the matching saved face/body reference image for this exact character and attach it as a Character/Subject reference in Google Flow or PixVerse.
+- IMAGE STATUS: Written profile available; image must be selected and attached manually, because Story Command Studio stores profiles, not image files.
+Do not list absent characters or invent REF-IDs. If no character is present, say No character reference needed for this Scene.
+
+2) LOCATION / ENVIRONMENT REFERENCE TO ATTACH
+Name the exact location used in this Scene, taken from the Scene Story or Master Visual Lock.
+- If an actual location reference image and exact REF-ID were supplied: list the exact location name + REF-ID and say to attach that image as the Environment/Location reference.
+- If no location image/REF-ID was supplied: write exactly LOCATION IMAGE NOT PROVIDED — NO REF-ID. Then describe the specific location image the user should select or create: preferably a clean, wide establishing view of the correct place, matching the Master Visual Lock, with no characters and no added signage/text. Tell the user to attach it as the Environment/Location reference where the tool supports it. Never invent a location REF-ID.
+- If the Scene has no identifiable location, say No separate location reference needed.
+
+3) PROP REFERENCES
+List only props that have an actual supplied reference image and exact REF-ID, and say to attach each as an Object/Prop reference. Never invent a prop reference.
+
+4) PREVIOUS SCENE FINAL FRAME
+If an actual previous-scene final frame exists and is useful, identify it and say to attach it as a continuity/frame reference (not as a character identity reference). Otherwise state briefly that no previous frame is needed.
+
+5) ATTACHMENT ORDER / TOOL NOTE
+Give a short practical order: character identity image(s) first, location/environment image second, relevant prop image(s), then previous-scene frame only if needed. In Google Flow, use the available Character/Subject and Environment/Location reference slots. In PixVerse, if only one reference image is accepted, prioritize the main visible character's face reference; keep the location consistent through the detailed prompt instead of trying to attach multiple images. Do not create a collage.
+
+Never output a bare REF-ID list without telling the user what image to select and where/how to use it. Never claim the app has attached or stored any image. Do not invent names, REF-IDs or image files.
 
 [IMAGE_PROMPT]
 Write one standalone, exceptionally detailed, production-grade image-generation prompt matching the exact user-requested visual medium and style. NO CHARACTER LIMIT, NO TARGET LENGTH, NO COMPRESSION, NO TRUNCATION. This applies to both character reference image prompts and scene image prompts. Include every useful supplied identity/anatomy/material/texture/face/body/outfit/accessory lock; all relevant exact REF-IDs and every relevant supplied reference asset without an arbitrary reference-count cap; location; decisive moment; composition; action; environment; foreground/midground/background; props; camera/framing/lens/focus/depth of field; lighting/shadows; material response; micro-textures; atmosphere; continuity; and aspect ratio ${input.ratio}. Use as much detail as genuinely needed for the highest achievable image fidelity in the user's image tool. For character reference imagery, describe all visible stable identifying features in exceptional detail and prioritize clear, faithful reference presentation. One coherent image only, never a collage/storyboard unless explicitly requested. Do not invent missing traits or impose human anatomy, live-action or photorealism on an incompatible requested style. Never shorten this prompt to match the video prompt limit.
