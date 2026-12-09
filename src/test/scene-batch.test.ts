@@ -102,8 +102,8 @@ describe("batch insertion and continuity", () => {
     const later = { ...scene("পরে"), video: "old video" };
     expect(insertSceneBlocks([before, current, later], 1, ["one", "two"])).toEqual([
       before,
-      scene("one"),
-      scene("two"),
+      { ...scene("one"), command: "", status: "pending" },
+      { ...scene("two"), command: "", status: "pending" },
       current,
       later,
     ]);
