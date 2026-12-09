@@ -133,6 +133,11 @@ export function parseBackup(text: string): RestoreResult {
       images: imageRecords,
     };
   }
+  const rawRatio = raw["ratio"];
+  const supportedRatios = ["16:9", "9:16", "1:1"];
+  if (rawRatio !== undefined && (typeof rawRatio !== "string" || (rawRatio.trim() !== "" && !supportedRatios.includes(rawRatio)))) {
+    return { ok: false, error: "Backup-এর Aspect Ratio সঠিক নয়। 16:9, 9:16 অথবা 1:1 ব্যবহার করুন।" };
+  }
   const duration = typeof raw["duration"] === "number" ? raw["duration"] : 10;
   return {
     ok: true,
