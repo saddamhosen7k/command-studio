@@ -1,17 +1,4 @@
 /*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
- */
-@import "tailwindcss" source(none);
-@source "../src";
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
-
-/*
  * Design system definition.
  *
  * The design lives in this file: oklch color tokens on the shadcn variables
@@ -146,14 +133,8 @@
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-  }
+  * { border-color: var(--color-border); }
+  body { background-color: var(--color-background); color: var(--color-foreground); }
 }
 
 .card-blue, .card-green { @apply space-y-3 rounded-xl border bg-card p-4 shadow-lg; border-left-width: 4px; }
@@ -175,7 +156,6 @@
 .btn-ghost { @apply border border-border bg-secondary hover:border-primary; }
 .btn-danger { @apply bg-destructive text-destructive-foreground hover:opacity-90; }
 
-
 /* Compact, responsive Command Studio layout */
 @layer components {
   .hint { display: none; }
@@ -196,7 +176,6 @@
   .card-blue, .card-green { padding: 1rem; }
 }
 
-
 /* Prevent narrow grid children and controls from overlapping. */
 @layer components {
   .card-blue, .card-green { min-width: 0; }
@@ -210,7 +189,6 @@
   .btn { padding: 0.35rem 0.55rem; font-size: 0.68rem; }
 }
 
-
 /* Tighter layout: desktop dashboard, compact single-column mobile. */
 @layer components {
   .card-blue, .card-green { @apply space-y-2 rounded-lg p-2.5; }
@@ -222,8 +200,7 @@
 }
 @media (min-width: 1280px) {
   main > div { gap: 0.6rem !important; }
-  .card-blue, .card-green { padding: 0.65rem !important; }
-  .card-blue, .card-green { gap: 0.45rem !important; }
+  .card-blue, .card-green { padding: 0.65rem !important; gap: 0.45rem !important; }
   main textarea { min-height: 4.25rem; }
   main .field { padding: 0.45rem 0.6rem; }
 }
@@ -235,94 +212,33 @@
   main .field { padding: 0.45rem 0.55rem; }
 }
 
-
 /* Mobile-only typography refinement: improve readability without changing desktop. */
 @media (max-width: 639px) {
   .sec-title { font-size: 1rem !important; line-height: 1.35 !important; }
   .label { font-size: 0.8125rem !important; line-height: 1.4 !important; }
-  .field,
-  main textarea,
-  main input,
-  main select { font-size: 0.875rem !important; line-height: 1.5 !important; }
+  .field, main textarea, main input, main select { font-size: 0.875rem !important; line-height: 1.5 !important; }
   .tab, .chip { font-size: 0.75rem !important; line-height: 1.35 !important; }
   .btn { font-size: 0.75rem !important; line-height: 1.35 !important; }
 }
 
-
 /* Keep all five Save & Backup actions on one row on mobile. */
 @media (max-width: 639px) {
-  .save-backup-panel {
-    flex-direction: column !important;
-    align-items: stretch !important;
-  }
-  .save-backup-actions {
-    display: grid !important;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.25rem !important;
-    width: 100%;
-  }
-  .save-backup-actions .btn {
-    min-width: 0;
-    white-space: nowrap;
-    padding: 0.3rem 0.08rem !important;
-    font-size: 0.625rem !important;
-  }
+  .save-backup-panel { flex-direction: column !important; align-items: stretch !important; }
+  .save-backup-actions { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem !important; width: 100%; }
+  .save-backup-actions .btn { min-width: 0; white-space: nowrap; padding: 0.3rem 0.08rem !important; font-size: 0.625rem !important; }
 }
-
 
 /* Mobile Scene tabs: four per row; keep duration choices on one larger-touch row. */
 @media (max-width: 639px) {
-  .scene-tabs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.35rem !important;
-  }
-  .scene-tabs > [role="tab"] {
-    width: 100%;
-    min-width: 0;
-    justify-content: center;
-    padding: 0.45rem 0.1rem !important;
-    font-size: 0.7rem !important;
-    white-space: nowrap;
-  }
-  .scene-tabs .scene-remove {
-    grid-column: 1 / -1;
-    justify-self: end;
-    width: auto;
-    padding-inline: 0.7rem !important;
-  }
-  .duration-options {
-    display: grid !important;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 0.3rem !important;
-    width: 100%;
-  }
-  .duration-options .chip {
-    min-width: 0;
-    width: 100%;
-    min-height: 2.25rem;
-    padding: 0.45rem 0.05rem !important;
-    justify-content: center;
-    font-size: 0.75rem !important;
-    white-space: nowrap;
-  }
+  .scene-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem !important; }
+  .scene-tabs > [role="tab"] { width: 100%; min-width: 0; justify-content: center; padding: 0.45rem 0.1rem !important; font-size: 0.7rem !important; white-space: nowrap; }
+  .scene-tabs .scene-remove { grid-column: 1 / -1; justify-self: end; width: auto; padding-inline: 0.7rem !important; }
+  .duration-options { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem !important; width: 100%; }
+  .duration-options .chip { min-width: 0; width: 100%; min-height: 2.25rem; padding: 0.45rem 0.05rem !important; justify-content: center; font-size: 0.75rem !important; white-space: nowrap; }
 }
 
-
-/* Match mobile Aspect Ratio controls to the Duration button height and touch size. */
+/* Match mobile Aspect Ratio controls to a single Duration button's compact width. */
 @media (max-width: 639px) {
-  .aspect-ratio-options {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.3rem !important;
-    width: 100%;
-  }
-  .aspect-ratio-options .chip {
-    min-width: 0;
-    width: 100%;
-    min-height: 2.25rem;
-    padding: 0.45rem 0.05rem !important;
-    justify-content: center;
-    font-size: 0.75rem !important;
-    white-space: nowrap;
-  }
+  .aspect-ratio-options { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem !important; width: 100%; }
+  .aspect-ratio-options .chip { min-width: 0; width: 100%; min-height: 2.25rem; padding: 0.45rem 0.05rem !important; justify-content: center; font-size: 0.75rem !important; white-space: nowrap; }
 }
