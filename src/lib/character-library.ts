@@ -64,7 +64,27 @@ export async function listCharacters(): Promise<CharacterProfile[]> {
   } finally { db.close(); }
 }
 
+export function normalizeCharacterRefId(refId: string): string {
+  return refId.trim().toUpperCase();
+}
+
+export function assertUniqueCharacterRefId(
+  profiles: CharacterProfile[],
+  candidate: Pick<CharacterProfile, "id" | "refId">,
+): void {
+  const normalized = normalizeCharacterRefId(candidate.refId);
+  if (!normalized) throw new Error("REF-ID খালি রাখা যাবে না।");
+  const duplicate = profiles.find(
+    (profile) => profile.id !== candidate.id && normalizeCharacterRefId(profile.refId) === normalized,
+  );
+  if (duplicate) {
+    throw new Error(`REF-ID ${normalized} ইতিমধ্যে "${duplicate.name}" চরিত্রে ব্যবহার করা হয়েছে। প্রতিটি Character-এর জন্য আলাদা REF-ID দিন।`);
+  }
+}
+
 export async function saveCharacter(profile: CharacterProfile): Promise<void> {
+  const existing = await listCharacters();
+  assertUniqueCharacterRefId(existing, profile);
   const db = await openDb();
   try {
     const tx = db.transaction(PROFILES, "readwrite");
@@ -166,6 +186,14 @@ export async function exportCharacterLibrary(): Promise<CharacterLibraryBackup> 
 
 /** Restore the complete character library atomically, replacing the existing local library. */
 export async function restoreCharacterLibrary(backup: CharacterLibraryBackup): Promise<void> {
+  const seenRefIds = new Set<string>();
+  for (const profile of backup.profiles) {
+    const normalized = normalizeCharacterRefId(profile.refId);
+    if (!normalized || seenRefIds.has(normalized)) {
+      throw new Error(`Character Library Backup-এ REF-ID ${normalized || "(খালি)"} একাধিকবার আছে বা খালি। প্রতিটি Character-এর REF-ID আলাদা করুন।`);
+    }
+    seenRefIds.add(normalized);
+  }
   const profileIds = new Set(backup.profiles.map((profile) => profile.id));
   if (backup.profiles.length > 100 || backup.images.length > 500) {
     throw new Error("Backup-এ চরিত্র বা ছবির সংখ্যা অনুমোদিত সীমার বেশি।");
