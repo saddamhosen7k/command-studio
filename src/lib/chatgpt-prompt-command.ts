@@ -177,9 +177,23 @@ ${STORY_PROMPT_RULES}
 Return exactly FOUR tagged blocks in this order inside ONE fenced code block, with no introduction or extra text. There are exactly TWO actual written prompts: IMAGE_PROMPT and VIDEO_AUDIO_PROMPT. REFERENCE_ASSETS and SCENE_MEMORY are metadata, not extra prompts. Use exact headers [REFERENCE_ASSETS], [IMAGE_PROMPT], [VIDEO_AUDIO_PROMPT], [SCENE_MEMORY].
 
 [REFERENCE_ASSETS]
-Make this block a practical, scene-by-scene reference checklist. Do NOT leave the user guessing what to attach. Include only items relevant to THIS CURRENT SCENE, but include clear instructions for each item.
+Make this block a short, practical reference checklist. The VERY FIRST thing in this block must be a compact QUICK REFERENCE CHECKLIST so the user can immediately see exactly which images they need to create/select before generating the scene. Do not begin with explanations, status paragraphs, or long descriptions. Include only assets relevant to THIS CURRENT SCENE.
 
+QUICK REFERENCE CHECKLIST — IMAGES NEEDED FIRST
 CURRENT SCENE: exact Scene number and title.
+CHARACTER IMAGES TO USE:
+- List only the characters actually visible, speaking or directly participating, each on one short line: Character Name — exact REF-ID (or REF-ID NOT AVAILABLE).
+LOCATION IMAGE TO USE:
+- Give the exact scene location on one short line with its exact REF-ID if a real reference image exists.
+- If no location image exists, write: CREATE ONE LOCATION IMAGE — [exact location name] (no REF-ID).
+OTHER REQUIRED REFERENCE IMAGES:
+- List only actual supplied prop references or a useful previous-scene final frame. If none, write: None.
+NEXT ACTION:
+- One short instruction: select/create the listed character and location images, then attach them in the matching reference slots before generating.
+
+This quick checklist must be the first content after the [REFERENCE_ASSETS] header. Keep it compact: names, IDs, location and required action only. Do not repeat long explanations here.
+
+After the quick checklist, add the following concise practical details only where useful:
 
 1) CHARACTER REFERENCES TO ATTACH
 For every character who is visible, speaking or directly participating:
