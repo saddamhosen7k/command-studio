@@ -113,6 +113,33 @@ describe("portable JSON backup", () => {
     expect(result.data.scenes[0]?.memory.length).toBeGreaterThan(500);
   });
 
+  it("rejects unsupported aspect ratios instead of restoring an invalid setting", () => {
+    const invalid = makeBackup({
+      masterLock: "",
+      voiceLock: "",
+      duration: 10,
+      ratio: "4:3",
+      scenes: [scene],
+    });
+    const result = parseBackup(invalid);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain("Aspect Ratio");
+  });
+
+  it("accepts each supported aspect ratio", () => {
+    for (const ratio of ["16:9", "9:16", "1:1"]) {
+      const result = parseBackup(makeBackup({
+        masterLock: "",
+        voiceLock: "",
+        duration: 10,
+        ratio,
+        scenes: [scene],
+      }));
+      expect(result.ok).toBe(true);
+      if (result.ok) expect(result.data.ratio).toBe(ratio);
+    }
+  });
+
   it("rejects malformed character image records", () => {
     const malformed = {
       app: "story-prompt-maker",
