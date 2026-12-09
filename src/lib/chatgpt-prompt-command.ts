@@ -212,7 +212,7 @@ Draft the complete block, count it, then compress repeated explanations/nonessen
 Final line MUST be exactly:
 ABSOLUTE ZERO ON-SCREEN TEXT — NO SUBTITLES, NO CAPTIONS, NO BENGALI WRITING, NO ENGLISH WRITING, NO LETTERS, NO LOGOS, NO WATERMARKS. SPOKEN DIALOGUE ONLY.
 [SCENE_MEMORY]
-Write a concise ending-state memory of at most 500 characters for the NEXT Scene. State the final character positions, action, expressions, hand-held props, wardrobe/state changes, location and camera end state, plus the continuity detail the next Scene must preserve. Do not add events that did not occur in the current Scene.
+Write a complete, sufficiently detailed ending-state memory for the NEXT Scene. There is NO fixed character limit for SCENE_MEMORY. Preserve all continuity-critical details: final character positions, action, expressions, hand-held props, wardrobe/state changes, location, camera end state and every detail the next Scene must preserve. Do not arbitrarily shorten, omit or truncate important information, and do not add events that did not occur in the current Scene.
 
 FINAL CHARACTER-COUNT GATE — MANDATORY:
 Count the complete VIDEO_AUDIO_PROMPT content after final formatting. Maximum 5,000 characters; target 4,200–4,400. If over, remove redundant wording, repeated locks, blank lines and nonessential adjectives, then recount until compliant. Never alter dialogue or remove essential scene information. If the dialogue and minimum directions cannot fit, flag the source dialogue as needing user revision. This limit applies ONLY to VIDEO_AUDIO_PROMPT; IMAGE_PROMPT and REFERENCE_ASSETS have no character/reference-count cap.
