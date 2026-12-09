@@ -447,7 +447,7 @@ function Index() {
 
         <section className="card-green min-w-0 ">
           <h2 className="sec-title">SCENE STORY</h2>
-          <div className="flex flex-wrap gap-2" role="tablist">
+          <div className="scene-tabs grid grid-cols-4 gap-2 sm:flex sm:flex-wrap" role="tablist">
             {s.scenes.map((_, i) => (
               <button
                 key={i}
@@ -461,7 +461,7 @@ function Index() {
             ))}
             <button
               type="button"
-              className="tab border border-destructive/50 text-destructive hover:bg-destructive/10"
+              className="scene-remove tab border border-destructive/50 text-destructive hover:bg-destructive/10"
               onClick={removeActiveScene}
               aria-label="Remove active Scene"
             >
@@ -489,7 +489,7 @@ function Index() {
           <div className="grid gap-2 sm:grid-cols-2">
             <div>
               <div className="label">DURATION</div>
-              <div className="flex flex-wrap gap-2">
+              <div className="duration-options flex flex-wrap gap-2">
                 {DURATIONS.map((d) => (
                   <button
                     key={d}
