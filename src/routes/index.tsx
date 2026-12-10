@@ -446,7 +446,7 @@ function Index() {
           <button
             type="button"
             className="flex w-full items-center justify-between gap-3 text-left"
-            onClick={() => setMasterLockOpen((open) => !open)
+            onClick={() => setMasterLockOpen((open) => !open)}
             aria-expanded={masterLockOpen}
             aria-controls="master-visual-lock-content"
           >
