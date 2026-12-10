@@ -430,10 +430,23 @@ function Index() {
             <h1 className="text-xl font-bold sm:text-2xl">Command Studio</h1>
             <FormCommandCopyButton />
           </div>
+          <details className="mt-2 rounded-lg border border-primary/25 bg-primary/5 p-3">
+            <summary className="cursor-pointer text-sm font-semibold">HOW TO FILL THIS FORM — ChatGPT instructions are added automatically</summary>
+            <div className="mt-2 space-y-2 text-xs leading-relaxed text-muted-foreground">
+              <p><strong>1. SCENE STORY:</strong> Paste only your story and exact dialogue into each Scene tab. Split a long story into Scene 01, Scene 02, etc. Keep each scene's events and dialogue clear.</p>
+              <p><strong>2. CHARACTER LIBRARY:</strong> Add/select your permanent characters once for this story. Use their real Character Reference Images separately in your image/video tool. Do not add one-scene extras as permanent characters.</p>
+              <p><strong>3. MASTER VISUAL LOCK:</strong> Fill the global art style, world, recurring location/look and visual rules once. If you have no special global lock, leave it blank.</p>
+              <p><strong>4. GLOBAL VOICE LOCK:</strong> Fill language, accent/pronunciation and shared voice rules if needed. Character-specific voices belong in each Character Library profile. Otherwise leave blank.</p>
+              <p><strong>5. DURATION + RATIO:</strong> Select the output length and screen shape for this scene.</p>
+              <p><strong>6. OPTIONAL DETAILS:</strong> Put scene-specific location/prop REF-IDs, exact cast list, temporary character details, entry/exit, costume changes and previous-frame requirements inside that Scene Story. If a character appears only once, write “TEMPORARY — THIS SCENE ONLY — NO PERMANENT REF-ID”.</p>
+              <p><strong>7. NEXT SCENE:</strong> After ChatGPT returns the four tagged blocks, paste the full result here. The SCENE_MEMORY becomes the next scene's continuity source. If needed, manually attach the previous scene's final frame separately in your image/video tool.</p>
+              <p className="font-semibold text-foreground">You do NOT need to ask ChatGPT to add outfit locks, eye-line, object permanence, character count, reference planning or continuity rules. Command Studio inserts these automatically when you create the command. Unknown details stay unspecified; ChatGPT must not invent them.</p>
+            </div>
+          </details>
           <button
             type="button"
             className="flex w-full items-center justify-between gap-3 text-left"
-            onClick={() => setMasterLockOpen((open) => !open)}
+            onClick={() => setMasterLockOpen((open) => !open)
             aria-expanded={masterLockOpen}
             aria-controls="master-visual-lock-content"
           >
