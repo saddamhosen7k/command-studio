@@ -195,6 +195,24 @@ describe("ChatGPT prompt command", () => {
     expect(command).toContain("HARD MAXIMUM: 5,000 characters total");
   });
 
+  it("automatically includes universal scene planning, temporary cast and reference separation rules", () => {
+    const command = buildChatGPTCommand({
+      scenes: [{ story: "Scene 01: Permanent hero and a one-scene waiter enter. The previous final frame continues the table layout." }],
+      activeIndex: 0,
+      masterLock: "Stylized 3D.",
+      voiceLock: "Bangladeshi Bengali.",
+      duration: 15,
+      ratio: "9:16",
+      characters: [],
+    });
+    expect(command).toContain("UNIVERSAL SCENE PLANNING, REFERENCE MAP AND TEMPORARY CAST SYSTEM");
+    expect(command).toContain("TEMPORARY — SCENE 06 ONLY — NO PERMANENT REF-ID");
+    expect(command).toContain("Character Reference controls character identity and design");
+    expect(command).toContain("REQUIRED — USER MUST ATTACH PREVIOUS SCENE FINAL FRAME");
+    expect(command).toContain("Do not ask the user follow-up questions");
+    expect(command).toContain("SOURCE AUTHORITY BY DOMAIN");
+  });
+
   it("rejects an empty current scene", () => {
     expect(() => buildChatGPTCommand({
       scenes: [{ story: "   " }],
