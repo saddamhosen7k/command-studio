@@ -25,7 +25,7 @@ const urls = files
   .map((file) => BASE_PATH + path.relative(DIST, file).split(path.sep).join("/"))
   .sort();
 const signature = createHash("sha256")
-  .update(await Promise.all(files.map((file) => readFile(file))))
+  .update((await Promise.all(files.map((file) => readFile(file)))).map((buffer) => buffer.toString("base64")).join("|"))
   .digest("hex")
   .slice(0, 12);
 
