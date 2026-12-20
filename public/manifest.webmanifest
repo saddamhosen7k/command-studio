@@ -1,0 +1,18 @@
+{
+  "name": "Command Studio",
+  "short_name": "Command Studio",
+  "description": "Offline-ready story and character prompt workspace",
+  "start_url": "/command-studio/",
+  "scope": "/command-studio/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "/command-studio/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -46,8 +46,15 @@ jobs:
           bun-version: latest
       - name: Install dependencies
         run: bun install
-      - name: Build static app
+      - name: Build offline-ready app
         run: bun run build
+      - name: Upload final offline ZIP contents
+        uses: actions/upload-artifact@v4
+        with:
+          name: command-studio-offline-final
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
