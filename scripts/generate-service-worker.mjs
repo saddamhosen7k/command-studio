@@ -3,7 +3,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const DIST = path.resolve("dist");
-const BASE_PATH = "/command-studio/";
+const BASE_PATH = process.env.APP_BASE_PATH || "/";
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
